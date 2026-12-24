@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uma carta para você 🎄</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <title>Para Isadora Brito 🎄</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -21,38 +21,6 @@
       padding: 20px;
       -webkit-tap-highlight-color: transparent;
     }
-
-    /* === FOTOS POLAROID AO FUNDO === */
-    .photos-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .bg-photo {
-      position: absolute;
-      width: clamp(78px, 16vw, 130px);
-      background: #fdf6e3;
-      padding: 6px 6px 20px;
-      border-radius: 3px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      opacity: 0.78;
-    }
-    .bg-photo img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      display: block;
-      border-radius: 1px;
-    }
-    .p1 { top: 6%; left: 4%; transform: rotate(-10deg); }
-    .p2 { top: 8%; right: 4%; transform: rotate(9deg); }
-    .p3 { bottom: 6%; left: 5%; transform: rotate(7deg); }
-    .p4 { bottom: 6%; right: 5%; transform: rotate(-8deg); }
 
     /* Neve caindo suave */
     .snow {
@@ -193,7 +161,7 @@
       z-index: 2;
       color: #3f2213;
       font-family: 'Dancing Script', cursive;
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -208,47 +176,131 @@
     .opened .flap { transform: rotateX(180deg); }
     .opened .seal { opacity: 0; transform: translateX(-50%) scale(0.6); }
 
-    /* === TELA 2: CARTA ANTIGA + FONTE MANUSCRITA === */
+    /* === TELA 2: MOMENTOS JUNTOS ESSE ANO === */
+    .moments-screen {
+      display: none;
+      width: min(560px, 94vw);
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .moments-screen.show { display: flex; }
+    .moments-screen.visible { opacity: 1; transform: translateY(0); }
+
+    .moments-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 5.5vw, 2.7rem);
+      font-weight: 700;
+      color: #f6e3ba;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 440px;
+      margin-bottom: 24px;
+    }
+    .polaroid {
+      background: #fdf6e3;
+      padding: 8px 8px 22px;
+      border-radius: 3px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+    }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+    .polaroid:nth-child(1) { transform: rotate(-3deg); }
+    .polaroid:nth-child(2) { transform: rotate(2.5deg); }
+    .polaroid:nth-child(3) { transform: rotate(2deg); }
+    .polaroid:nth-child(4) { transform: rotate(-2.5deg); }
+
+    .continue-btn {
+      background: linear-gradient(145deg, #d4af37, #a8821d);
+      color: #241008;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* === TELA 3: PAPEL DE CARTA REALISTA + FONTE MANUSCRITA === */
     .card-screen {
       display: none;
       position: relative;
       width: min(560px, 94vw);
-      min-height: 360px;
-      padding: 44px 32px 28px;
+      min-height: 390px;
+      padding: 46px 34px 30px;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       color: #2f1b0e;
-      border-radius: 4px;
+      border-radius: 3px;
       opacity: 0;
       transform: translateY(18px) rotate(-0.4deg);
       transition: opacity 0.5s ease, transform 0.5s ease;
       overflow: hidden;
 
-      background-color: #ead8b3;
+      /* Textura realista de papel envelhecido com dobra central */
+      background-color: #ead6ae;
       background-image:
+        linear-gradient(
+          90deg,
+          rgba(120, 78, 34, 0.14) 0%,
+          rgba(255, 248, 224, 0.12) 12%,
+          rgba(255, 248, 224, 0.02) 48%,
+          rgba(95, 58, 22, 0.09) 50%,
+          rgba(255, 250, 232, 0.08) 51.5%,
+          rgba(255, 248, 224, 0.02) 88%,
+          rgba(120, 78, 34, 0.14) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(110, 68, 28, 0.16) 0%,
+          rgba(255, 250, 230, 0.1) 14%,
+          rgba(255, 250, 230, 0) 49%,
+          rgba(90, 54, 20, 0.08) 50%,
+          rgba(255, 250, 232, 0.1) 51%,
+          rgba(255, 250, 230, 0) 86%,
+          rgba(110, 68, 28, 0.18) 100%
+        ),
         repeating-linear-gradient(
           0deg,
-          rgba(110, 74, 34, 0.03) 0px,
-          rgba(110, 74, 34, 0.03) 2px,
-          transparent 2px,
-          transparent 5px
+          rgba(115, 76, 36, 0.035) 0px,
+          rgba(115, 76, 36, 0.035) 1px,
+          transparent 1px,
+          transparent 4px
         ),
-        radial-gradient(ellipse at 20% 15%, rgba(255, 250, 232, 0.6) 0%, transparent 55%),
-        radial-gradient(ellipse at 85% 85%, rgba(133, 88, 42, 0.25) 0%, transparent 55%),
-        radial-gradient(ellipse at center, transparent 58%, rgba(97, 60, 24, 0.36) 100%);
+        radial-gradient(ellipse at 18% 12%, rgba(255, 250, 232, 0.65) 0%, transparent 52%),
+        radial-gradient(ellipse at 82% 88%, rgba(133, 88, 42, 0.28) 0%, transparent 55%),
+        radial-gradient(ellipse at center, transparent 52%, rgba(88, 52, 20, 0.42) 100%);
 
-      border: 1px solid #b5925c;
+      border: 1px solid #9f7943;
       box-shadow:
-        0 26px 60px rgba(0, 0, 0, 0.68),
-        inset 0 0 42px rgba(102, 65, 28, 0.38),
-        inset 0 0 6px rgba(68, 40, 14, 0.45);
+        0 28px 65px rgba(0, 0, 0, 0.72),
+        0 2px 0 #d5bc8f,
+        inset 0 0 48px rgba(95, 58, 22, 0.42),
+        inset 0 0 10px rgba(62, 34, 10, 0.48);
     }
     .card-screen::before {
       content: '';
       position: absolute;
       top: 12px; left: 12px; right: 12px; bottom: 12px;
-      border: 1px solid rgba(112, 74, 34, 0.28);
+      border: 1px solid rgba(112, 74, 34, 0.3);
       pointer-events: none;
     }
     .card-screen.show { display: flex; }
@@ -260,7 +312,7 @@
       font-family: 'Dancing Script', cursive;
       font-size: clamp(1.38rem, 4vw, 1.78rem);
       font-weight: 600;
-      line-height: 1.48;
+      line-height: 1.5;
       color: #2c180c;
       text-shadow: 0 1px 0 rgba(255, 248, 226, 0.45);
       margin: auto 0;
@@ -278,11 +330,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px dashed rgba(112, 74, 34, 0.3);
+      border-top: 1px dashed rgba(112, 74, 34, 0.32);
       padding-top: 12px;
     }
 
-    /* === TELA 3: VÍDEO FINAL === */
+    /* === TELA 4: VÍDEO FINAL === */
     .video-section {
       display: none;
       width: 100%;
@@ -328,7 +380,6 @@
 
   <audio id="bgMusic" preload="auto"></audio>
 
-  <div class="photos-bg" id="photosBg"></div>
   <div class="snow" id="snow"></div>
 
   <div class="music-controls" id="musicControls">
@@ -337,17 +388,26 @@
   </div>
 
   <div class="stage">
+    <!-- TELA 1: ENVELOPE -->
     <div id="envelopeScreen">
       <p class="intro-text">Feliz Natal, meu amor</p>
       <div class="envelope-wrapper" id="envelope">
         <div class="envelope-body"></div>
         <div class="flap"></div>
         <div class="seal">❤</div>
-        <div class="label">Para: Meu amor</div>
+        <div class="label">Para: Isadora Brito</div>
       </div>
       <p class="hint">Clique na carta para abrir</p>
     </div>
 
+    <!-- TELA 2: MOMENTOS JUNTOS ESSE ANO -->
+    <div class="moments-screen" id="momentsScreen">
+      <p class="moments-title">Momentos juntos esse ano</p>
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+      <button type="button" class="continue-btn" id="openLetterBtn">Ler a carta →</button>
+    </div>
+
+    <!-- TELA 3: PÁGINAS DE CARTA ANTIGA -->
     <div class="card-screen" id="cardScreen">
       <p class="card-text" id="cardText"></p>
       <div class="card-footer">
@@ -356,6 +416,7 @@
       </div>
     </div>
 
+    <!-- TELA 4: VÍDEO FINAL -->
     <div class="video-section" id="videoSection">
       <div class="video-frame" id="videoFrame"></div>
       <p class="message">Feliz Natal e nosso primeiro mês juntos. Eu te amo demais! 🩷</p>
@@ -385,24 +446,12 @@
         "glue-song.mp3"
       ];
 
-      // Carrega as fotos de forma segura (só exibe as que realmente existirem no GitHub)
       var fotos = [
-        { src: "foto1.jpg", cls: "p1" },
-        { src: "foto2.jpg", cls: "p2" },
-        { src: "foto3.jpg", cls: "p3" },
-        { src: "foto4.jpg", cls: "p4" }
+        "foto1.jpg",
+        "foto2.jpg",
+        "foto3.jpg",
+        "foto4.jpg"
       ];
-      var photosBg = document.getElementById('photosBg');
-      fotos.forEach(function (item) {
-        var img = new Image();
-        img.onload = function () {
-          var box = document.createElement('div');
-          box.className = 'bg-photo ' + item.cls;
-          box.appendChild(img);
-          photosBg.appendChild(box);
-        };
-        img.src = item.src;
-      });
 
       var YOUTUBE_ID = "";
 
@@ -414,6 +463,9 @@
       var snow = document.getElementById('snow');
       var envelope = document.getElementById('envelope');
       var envelopeScreen = document.getElementById('envelopeScreen');
+      var momentsScreen = document.getElementById('momentsScreen');
+      var polaroidGrid = document.getElementById('polaroidGrid');
+      var openLetterBtn = document.getElementById('openLetterBtn');
       var cardScreen = document.getElementById('cardScreen');
       var cardText = document.getElementById('cardText');
       var pageCounter = document.getElementById('pageCounter');
@@ -425,6 +477,7 @@
 
       audio.volume = 0.65;
 
+      // Neve
       for (var i = 0; i < 28; i++) {
         var flake = document.createElement('span');
         flake.className = 'flake';
@@ -436,6 +489,18 @@
         flake.style.animationDelay = (Math.random() * 6) + 's';
         snow.appendChild(flake);
       }
+
+      // Monta as polaroids somente para as fotos que carregarem
+      fotos.forEach(function (src) {
+        var img = new Image();
+        img.onload = function () {
+          var box = document.createElement('div');
+          box.className = 'polaroid';
+          box.appendChild(img);
+          polaroidGrid.appendChild(box);
+        };
+        img.src = src;
+      });
 
       function tocarFaixa() {
         if (playlist.length === 0) return;
@@ -467,68 +532,4 @@
 
       nextTrackBtn.addEventListener('click', function () {
         if (playlist.length <= 1) return;
-        faixaAtual = (faixaAtual + 1) % playlist.length;
-        audio.volume = 0.65;
-        tocarFaixa();
-      });
-
-      function diminuirEPausarMusica() {
-        var fade = setInterval(function () {
-          if (audio.volume > 0.06) {
-            audio.volume = Math.max(0, audio.volume - 0.06);
-          } else {
-            clearInterval(fade);
-            audio.pause();
-            audio.volume = 0.65;
-            playPauseBtn.textContent = '▶ Tocar';
-          }
-        }, 120);
-      }
-
-      function mostrarPagina(indice) {
-        cardText.style.opacity = '0';
-        setTimeout(function () {
-          cardText.textContent = paginas[indice];
-          pageCounter.textContent = (indice + 1) + ' / ' + paginas.length;
-          cardText.style.opacity = '1';
-        }, 180);
-      }
-
-      function mostrarVideo() {
-        diminuirEPausarMusica();
-        cardScreen.classList.remove('visible');
-        setTimeout(function () {
-          cardScreen.classList.add('hidden');
-          if (YOUTUBE_ID.trim() !== '') {
-            videoFrame.innerHTML =
-              '<iframe src="https://www.youtube.com/embed/' + YOUTUBE_ID + '?autoplay=1&rel=0" ' +
-              'title="Vídeo de Natal" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-          } else {
-            videoFrame.innerHTML = '<p class="placeholder">Seu vídeo vai aparecer aqui quando você colar o link do YouTube 🎬</p>';
-          }
-          videoSection.classList.add('show');
-          setTimeout(function () {
-            videoSection.classList.add('visible');
-          }, 30);
-        }, 420);
-      }
-
-      envelope.addEventListener('click', function () {
-        if (aberto) return;
-        aberto = true;
-        envelope.classList.add('opened');
-
-        if (playlist.length > 0) {
-          musicControls.classList.add('show');
-          tocarFaixa();
-        }
-
-        setTimeout(function () {
-          envelopeScreen.classList.add('hidden');
-          mostrarPagina(0);
-          cardScreen.classList.add('show');
-          setTimeout(function () {
-            cardScreen.classList.add('visible');
-          }, 30);
-        }, 800);
-      
+        faixaAtual = (faixaAtual + 1)
