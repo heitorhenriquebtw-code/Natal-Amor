@@ -75,7 +75,7 @@
       text-align: center;
     }
 
-    /* === TELA 1: ENVELOPE === */
+    /* === TELA 1: ENVELOPE REALISTA === */
     .intro-text {
       font-family: 'Dancing Script', cursive;
       font-size: clamp(2.1rem, 6vw, 2.9rem);
@@ -86,71 +86,108 @@
     }
     .envelope-wrapper {
       position: relative;
-      width: min(340px, 88vw);
-      height: 220px;
+      width: min(350px, 90vw);
+      height: 228px;
       cursor: pointer;
-      perspective: 1000px;
+      perspective: 1100px;
       margin: 0 auto;
+      filter: drop-shadow(0 28px 32px rgba(0, 0, 0, 0.72));
     }
     .envelope-body {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      background:
-        radial-gradient(ellipse at center, rgba(255,250,235,0.45) 0%, rgba(160,125,75,0.35) 100%),
-        linear-gradient(145deg, #f3e4c3, #d8be90);
-      border-radius: 6px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(107, 74, 34, 0.28);
+      background-color: #dfcaa1;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(110, 74, 34, 0.03) 0px,
+          rgba(110, 74, 34, 0.03) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(ellipse at 50% 45%, rgba(255, 250, 235, 0.5) 0%, rgba(135, 96, 52, 0.32) 100%),
+        linear-gradient(145deg, #f2e4c7, #cfb282);
+      border-radius: 5px;
+      border: 1px solid rgba(110, 76, 38, 0.45);
+      box-shadow:
+        inset 0 0 28px rgba(95, 62, 26, 0.35),
+        inset 0 1px 0 rgba(255, 250, 236, 0.65);
       overflow: hidden;
     }
-    .envelope-body::before,
-    .envelope-body::after {
-      content: '';
+    .envelope-left {
       position: absolute;
-      bottom: 0;
-      width: 0;
-      height: 0;
-      border-style: solid;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, #e7d4ae 0%, #cfb281 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 1;
+      filter: drop-shadow(2px 0 4px rgba(68, 42, 16, 0.25));
     }
-    .envelope-body::before {
-      left: 0;
-      border-width: 0 0 130px 170px;
-      border-color: transparent transparent #d6bc8d transparent;
+    .envelope-right {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(225deg, #e3cea5 0%, #c8a976 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 1;
+      filter: drop-shadow(-2px 0 4px rgba(68, 42, 16, 0.25));
     }
-    .envelope-body::after {
-      right: 0;
-      border-width: 0 170px 130px 0;
-      border-color: transparent transparent #cbb080 transparent;
+    .envelope-bottom {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(0deg, #cfb07c 0%, #e7d3ab 65%, #f0e1c0 100%);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      z-index: 2;
+      filter: drop-shadow(0 -3px 5px rgba(68, 42, 16, 0.28));
+    }
+    .postage {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 42px;
+      height: 48px;
+      border: 2px dashed rgba(110, 32, 32, 0.45);
+      background: rgba(250, 240, 218, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      z-index: 2;
+      transform: rotate(5deg);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
     }
     .flap {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 120px;
-      background: linear-gradient(180deg, #ead7b2 0%, #cfb384 100%);
+      height: 132px;
+      background: linear-gradient(180deg, #f3e5c8 0%, #e1c99e 58%, #c7a670 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.8s ease;
-      z-index: 3;
-      box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+      z-index: 4;
+      filter: drop-shadow(0 5px 7px rgba(48, 28, 10, 0.35));
     }
     .seal {
       position: absolute;
-      top: 94px;
+      top: 102px;
       left: 50%;
       transform: translateX(-50%);
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #b8212d, #6e0f17);
-      border: 2px solid #d4af37;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+      background: radial-gradient(circle at 32% 28%, #d1303d 0%, #8e1520 55%, #4f0910 100%);
+      border: 3px solid rgba(110, 16, 24, 0.85);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.52),
+        inset 0 2px 4px rgba(255, 190, 190, 0.38),
+        inset 0 -3px 6px rgba(40, 4, 8, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #f6e3ba;
+      color: #f6dca0;
       font-size: 20px;
-      z-index: 4;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      z-index: 5;
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
     .label {
@@ -158,12 +195,13 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 2;
-      color: #3f2213;
+      z-index: 3;
+      color: #3a1f10;
       font-family: 'Dancing Script', cursive;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 700;
       white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 248, 224, 0.5);
     }
     .hint {
       margin-top: 22px;
@@ -325,11 +363,16 @@
   </div>
 
   <div class="stage">
-    <!-- TELA 1: ENVELOPE -->
+    <!-- TELA 1: ENVELOPE REALISTA -->
     <div id="envelopeScreen">
       <p class="intro-text">Feliz Natal, meu amor</p>
       <div class="envelope-wrapper" id="envelope">
-        <div class="envelope-body"></div>
+        <div class="envelope-body">
+          <div class="envelope-left"></div>
+          <div class="envelope-right"></div>
+          <div class="envelope-bottom"></div>
+          <div class="postage">🎄</div>
+        </div>
         <div class="flap"></div>
         <div class="seal">❤</div>
         <div class="label">Para: Isadora Brito</div>
@@ -475,46 +518,4 @@
           if (YOUTUBE_ID.trim() !== '') {
             videoFrame.innerHTML =
               '<iframe src="https://www.youtube.com/embed/' + YOUTUBE_ID + '?autoplay=1&rel=0" ' +
-              'title="Vídeo de Natal" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-          } else {
-            videoFrame.innerHTML = '<p class="placeholder">Seu vídeo vai aparecer aqui quando você colar o link do YouTube 🎬</p>';
-          }
-          videoSection.classList.add('show');
-          setTimeout(function () {
-            videoSection.classList.add('visible');
-          }, 30);
-        }, 420);
-      }
-
-      envelope.addEventListener('click', function () {
-        if (aberto) return;
-        aberto = true;
-        envelope.classList.add('opened');
-
-        if (playlist.length > 0) {
-          musicControls.classList.add('show');
-          tocarFaixa();
-        }
-
-        setTimeout(function () {
-          envelopeScreen.classList.add('hidden');
-          mostrarPagina(0);
-          cardScreen.classList.add('show');
-          setTimeout(function () {
-            cardScreen.classList.add('visible');
-          }, 30);
-        }, 800);
-      });
-
-      cardScreen.addEventListener('click', function () {
-        paginaAtual++;
-        if (paginaAtual < paginas.length) {
-          mostrarPagina(paginaAtual);
-        } else {
-          mostrarVideo();
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+              'title=
