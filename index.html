@@ -22,7 +22,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Neve caindo suave */
+    /* Neve caindo suave com balanço lateral */
     .snow {
       position: fixed;
       top: 0;
@@ -31,15 +31,23 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
+      overflow: hidden;
     }
     .flake {
       position: absolute;
-      top: -20px;
-      color: rgba(255, 255, 255, 0.78);
-      animation: fall linear infinite;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.85);
+      will-change: transform;
+      animation-name: fallSway;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
     }
-    @keyframes fall {
-      to { transform: translateY(115vh) rotate(360deg); }
+    @keyframes fallSway {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); }
+      25% { transform: translate3d(14px, 28vh, 0) rotate(90deg); }
+      50% { transform: translate3d(-10px, 56vh, 0) rotate(180deg); }
+      75% { transform: translate3d(12px, 84vh, 0) rotate(270deg); }
+      100% { transform: translate3d(-6px, 112vh, 0) rotate(360deg); }
     }
 
     /* Controle discreto de música */
@@ -75,7 +83,7 @@
       text-align: center;
     }
 
-    /* === TELA 1: ENVELOPE REALISTA === */
+    /* === TELA 1: ENVELOPE (LEVE + SELINHO DE NATAL) === */
     .intro-text {
       font-family: 'Dancing Script', cursive;
       font-size: clamp(2.1rem, 6vw, 2.9rem);
@@ -86,108 +94,88 @@
     }
     .envelope-wrapper {
       position: relative;
-      width: min(350px, 90vw);
-      height: 228px;
+      width: min(340px, 88vw);
+      height: 220px;
       cursor: pointer;
-      perspective: 1100px;
+      perspective: 1000px;
       margin: 0 auto;
-      filter: drop-shadow(0 28px 32px rgba(0, 0, 0, 0.72));
     }
     .envelope-body {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      background-color: #dfcaa1;
-      background-image:
-        repeating-linear-gradient(
-          0deg,
-          rgba(110, 74, 34, 0.03) 0px,
-          rgba(110, 74, 34, 0.03) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        radial-gradient(ellipse at 50% 45%, rgba(255, 250, 235, 0.5) 0%, rgba(135, 96, 52, 0.32) 100%),
-        linear-gradient(145deg, #f2e4c7, #cfb282);
-      border-radius: 5px;
-      border: 1px solid rgba(110, 76, 38, 0.45);
-      box-shadow:
-        inset 0 0 28px rgba(95, 62, 26, 0.35),
-        inset 0 1px 0 rgba(255, 250, 236, 0.65);
+      background:
+        radial-gradient(ellipse at center, rgba(255,250,235,0.45) 0%, rgba(160,125,75,0.35) 100%),
+        linear-gradient(145deg, #f3e4c3, #d8be90);
+      border-radius: 6px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(107, 74, 34, 0.28);
       overflow: hidden;
     }
-    .envelope-left {
+    .envelope-body::before,
+    .envelope-body::after {
+      content: '';
       position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(135deg, #e7d4ae 0%, #cfb281 100%);
-      clip-path: polygon(0 0, 52% 52%, 0 100%);
-      z-index: 1;
-      filter: drop-shadow(2px 0 4px rgba(68, 42, 16, 0.25));
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
     }
-    .envelope-right {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(225deg, #e3cea5 0%, #c8a976 100%);
-      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
-      z-index: 1;
-      filter: drop-shadow(-2px 0 4px rgba(68, 42, 16, 0.25));
+    .envelope-body::before {
+      left: 0;
+      border-width: 0 0 130px 170px;
+      border-color: transparent transparent #d6bc8d transparent;
     }
-    .envelope-bottom {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(0deg, #cfb07c 0%, #e7d3ab 65%, #f0e1c0 100%);
-      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
-      z-index: 2;
-      filter: drop-shadow(0 -3px 5px rgba(68, 42, 16, 0.28));
+    .envelope-body::after {
+      right: 0;
+      border-width: 0 170px 130px 0;
+      border-color: transparent transparent #cbb080 transparent;
     }
+    /* Selinho postal de Natal */
     .postage {
       position: absolute;
       top: 12px;
       right: 12px;
-      width: 42px;
-      height: 48px;
+      width: 40px;
+      height: 46px;
       border: 2px dashed rgba(110, 32, 32, 0.45);
-      background: rgba(250, 240, 218, 0.55);
+      background: rgba(250, 240, 218, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.05rem;
       z-index: 2;
       transform: rotate(5deg);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+      border-radius: 2px;
     }
     .flap {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 132px;
-      background: linear-gradient(180deg, #f3e5c8 0%, #e1c99e 58%, #c7a670 100%);
+      height: 120px;
+      background: linear-gradient(180deg, #ead7b2 0%, #cfb384 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.8s ease;
-      z-index: 4;
-      filter: drop-shadow(0 5px 7px rgba(48, 28, 10, 0.35));
+      z-index: 3;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.18);
     }
     .seal {
       position: absolute;
-      top: 102px;
+      top: 94px;
       left: 50%;
       transform: translateX(-50%);
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #d1303d 0%, #8e1520 55%, #4f0910 100%);
-      border: 3px solid rgba(110, 16, 24, 0.85);
-      box-shadow:
-        0 6px 14px rgba(0, 0, 0, 0.52),
-        inset 0 2px 4px rgba(255, 190, 190, 0.38),
-        inset 0 -3px 6px rgba(40, 4, 8, 0.65);
+      background: radial-gradient(circle at 30% 30%, #b8212d, #6e0f17);
+      border: 2px solid #d4af37;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #f6dca0;
+      color: #f6e3ba;
       font-size: 20px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-      z-index: 5;
+      z-index: 4;
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
     .label {
@@ -195,13 +183,12 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 3;
-      color: #3a1f10;
+      z-index: 2;
+      color: #3f2213;
       font-family: 'Dancing Script', cursive;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 700;
       white-space: nowrap;
-      text-shadow: 0 1px 0 rgba(255, 248, 224, 0.5);
     }
     .hint {
       margin-top: 22px;
@@ -363,14 +350,11 @@
   </div>
 
   <div class="stage">
-    <!-- TELA 1: ENVELOPE REALISTA -->
+    <!-- TELA 1: ENVELOPE -->
     <div id="envelopeScreen">
       <p class="intro-text">Feliz Natal, meu amor</p>
       <div class="envelope-wrapper" id="envelope">
         <div class="envelope-body">
-          <div class="envelope-left"></div>
-          <div class="envelope-right"></div>
-          <div class="envelope-bottom"></div>
           <div class="postage">🎄</div>
         </div>
         <div class="flap"></div>
@@ -440,16 +424,18 @@
 
       audio.volume = 0.65;
 
-      // Neve
-      for (var i = 0; i < 28; i++) {
+      // Neve variada e suave (flocos e pontinhos com profundidades diferentes)
+      var simbolos = ['❄', '❅', '•', '•', '❄'];
+      for (var i = 0; i < 36; i++) {
         var flake = document.createElement('span');
+        var simbolo = simbolos[i % simbolos.length];
         flake.className = 'flake';
-        flake.textContent = '❄';
+        flake.textContent = simbolo;
         flake.style.left = (Math.random() * 100) + 'vw';
-        flake.style.fontSize = (10 + Math.random() * 12) + 'px';
-        flake.style.opacity = (0.35 + Math.random() * 0.55);
-        flake.style.animationDuration = (6 + Math.random() * 8) + 's';
-        flake.style.animationDelay = (Math.random() * 6) + 's';
+        flake.style.fontSize = (simbolo === '•' ? (8 + Math.random() * 10) : (9 + Math.random() * 11)) + 'px';
+        flake.style.opacity = (0.28 + Math.random() * 0.62);
+        flake.style.animationDuration = (7 + Math.random() * 9) + 's';
+        flake.style.animationDelay = (-Math.random() * 12) + 's';
         snow.appendChild(flake);
       }
 
@@ -518,4 +504,18 @@
           if (YOUTUBE_ID.trim() !== '') {
             videoFrame.innerHTML =
               '<iframe src="https://www.youtube.com/embed/' + YOUTUBE_ID + '?autoplay=1&rel=0" ' +
-              'title=
+              'title="Vídeo de Natal" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+          } else {
+            videoFrame.innerHTML = '<p class="placeholder">Seu vídeo vai aparecer aqui quando você colar o link do YouTube 🎬</p>';
+          }
+          videoSection.classList.add('show');
+          setTimeout(function () {
+            videoSection.classList.add('visible');
+          }, 30);
+        }, 420);
+      }
+
+      envelope.addEventListener('click', function () {
+        if (aberto) return;
+        aberto = true;
+  
