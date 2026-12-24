@@ -99,7 +99,7 @@
       text-align: center;
     }
 
-    /* === TELA 1: ENVELOPE REALISTA E LEVE (SEM drop-shadow) === */
+    /* === TELA 1: ENVELOPE (IDÊNTICO AO QUE FUNCIONOU) === */
     .intro-text {
       font-family: 'Dancing Script', cursive;
       font-size: clamp(2.1rem, 6vw, 2.9rem);
@@ -110,119 +110,86 @@
     }
     .envelope-wrapper {
       position: relative;
-      width: min(348px, 90vw);
-      height: 226px;
+      width: min(340px, 88vw);
+      height: 220px;
       cursor: pointer;
       margin: 0 auto;
     }
     .envelope-body {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      background-color: #dfcaa1;
-      background-image:
-        repeating-linear-gradient(
-          0deg,
-          rgba(110, 74, 34, 0.03) 0px,
-          rgba(110, 74, 34, 0.03) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        radial-gradient(ellipse at 50% 45%, rgba(255, 250, 235, 0.52) 0%, rgba(135, 96, 52, 0.34) 100%),
-        linear-gradient(145deg, #f3e5c7, #ceb07e);
-      border-radius: 5px;
-      border: 1px solid rgba(110, 76, 38, 0.5);
-      box-shadow:
-        0 26px 52px rgba(0, 0, 0, 0.72),
-        0 2px 0 rgba(255, 248, 224, 0.25),
-        inset 0 0 28px rgba(95, 62, 26, 0.36),
-        inset 0 1px 0 rgba(255, 250, 236, 0.65);
+      background:
+        radial-gradient(ellipse at center, rgba(255,250,235,0.48) 0%, rgba(160,125,75,0.35) 100%),
+        linear-gradient(145deg, #f3e4c3, #d8be90);
+      border-radius: 6px;
+      border: 1px solid rgba(120, 86, 44, 0.45);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68), inset 0 0 24px rgba(107, 74, 34, 0.28);
       overflow: hidden;
     }
-    /* Abas laterais em camadas */
-    .envelope-left {
+    .envelope-body::before,
+    .envelope-body::after {
+      content: '';
       position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(135deg, #e7d4ae 0%, #cdb07e 100%);
-      clip-path: polygon(0 0, 52% 52%, 0 100%);
-      z-index: 1;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
     }
-    .envelope-right {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(225deg, #e2cda4 0%, #c6a672 100%);
-      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
-      z-index: 1;
+    .envelope-body::before {
+      left: 0;
+      border-width: 0 0 130px 170px;
+      border-color: transparent transparent #d6bc8d transparent;
     }
-    /* Aba inferior com profundidade */
-    .envelope-bottom {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(0deg, #cda972 0%, #e7d3ab 62%, #f1e2c2 100%);
-      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
-      z-index: 2;
-    }
-    /* Linha sutil de dobra diagonal */
-    .envelope-crease {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background:
-        linear-gradient(to bottom right, transparent 49.4%, rgba(92, 58, 22, 0.22) 50%, transparent 50.6%),
-        linear-gradient(to bottom left, transparent 49.4%, rgba(92, 58, 22, 0.22) 50%, transparent 50.6%);
-      z-index: 2;
-      pointer-events: none;
+    .envelope-body::after {
+      right: 0;
+      border-width: 0 170px 130px 0;
+      border-color: transparent transparent #cbb080 transparent;
     }
     .postage {
       position: absolute;
       top: 12px;
       right: 12px;
-      width: 40px;
-      height: 46px;
+      width: 38px;
+      height: 44px;
       border: 2px dashed rgba(110, 32, 32, 0.45);
-      background: rgba(250, 240, 218, 0.62);
+      background: rgba(250, 240, 218, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 1rem;
       z-index: 2;
-      transform: rotate(4deg);
       border-radius: 2px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
     }
     .flap {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 128px;
-      background: linear-gradient(180deg, #f4e6c9 0%, #e2ca9e 58%, #c6a46d 100%);
+      height: 120px;
+      background: linear-gradient(180deg, #ead7b2 0%, #cfb384 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.65s ease;
-      z-index: 4;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      z-index: 3;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.18);
     }
-    /* Selo de cera em alto-relevo */
     .seal {
       position: absolute;
-      top: 98px;
+      top: 94px;
       left: 50%;
       transform: translateX(-50%);
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #d4323f 0%, #8e1520 55%, #4f0910 100%);
-      border: 3px solid rgba(110, 16, 24, 0.85);
-      box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.52),
-        inset 0 2px 4px rgba(255, 195, 195, 0.38),
-        inset 0 -3px 6px rgba(40, 4, 8, 0.65);
+      background: radial-gradient(circle at 30% 30%, #b8212d, #6e0f17);
+      border: 2px solid #d4af37;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.42);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #f6dca0;
+      color: #f6e3ba;
       font-size: 20px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-      z-index: 5;
+      z-index: 4;
       transition: opacity 0.35s ease;
     }
     .label {
@@ -230,13 +197,12 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 3;
-      color: #3a1f10;
+      z-index: 2;
+      color: #3f2213;
       font-family: 'Dancing Script', cursive;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 700;
       white-space: nowrap;
-      text-shadow: 0 1px 0 rgba(255, 248, 224, 0.5);
     }
     .hint {
       margin-top: 22px;
@@ -402,15 +368,11 @@
   </div>
 
   <div class="stage">
-    <!-- TELA 1: ENVELOPE REALISTA -->
+    <!-- TELA 1: ENVELOPE -->
     <div id="envelopeScreen">
       <p class="intro-text">Feliz Natal, meu amor</p>
       <div class="envelope-wrapper" id="envelope">
         <div class="envelope-body">
-          <div class="envelope-left"></div>
-          <div class="envelope-right"></div>
-          <div class="envelope-bottom"></div>
-          <div class="envelope-crease"></div>
           <div class="postage">🎄</div>
         </div>
         <div class="flap"></div>
@@ -452,7 +414,6 @@
         "Como eu não podia te entregar um presente em mãos hoje, eu quis transformar um pedacinho de tudo isso em vídeo. Passei um tempo editando cada parte pensando em você e no quanto eu queria te fazer sorrir neste Natal. Agora, meu amor, se ajeita aí e aumenta o som. Novamente, Feliz Natal e nosso primeiro mês de namoro. Eu te amo demais 🩷"
       ];
 
-      // Arquivo MP3 e nome original que aparece na tela
       var playlist = [
         "have-yourself-a-merry-little-christmas.mp3",
         "fly-me-to-the-moon.mp3",
@@ -517,4 +478,67 @@
             playPauseBtn.textContent = '⏸ Pausar';
           }).catch(function () {
             playPauseBtn.textContent = '▶ Tocar';
-     
+          });
+        }
+      }
+
+      audio.addEventListener('ended', function () {
+        faixaAtual = (faixaAtual + 1) % playlist.length;
+        tocarFaixa();
+      });
+
+      playPauseBtn.addEventListener('click', function () {
+        if (audio.paused) {
+          audio.play().catch(function () {});
+          playPauseBtn.textContent = '⏸ Pausar';
+        } else {
+          audio.pause();
+          playPauseBtn.textContent = '▶ Tocar';
+        }
+      });
+
+      nextTrackBtn.addEventListener('click', function () {
+        if (playlist.length <= 1) return;
+        faixaAtual = (faixaAtual + 1) % playlist.length;
+        audio.volume = 0.65;
+        tocarFaixa();
+      });
+
+      function mostrarPagina(indice) {
+        cardText.textContent = paginas[indice];
+        pageCounter.textContent = (indice + 1) + ' / ' + paginas.length;
+        if (indice === 0) {
+          backBtn.classList.add('invisible');
+        } else {
+          backBtn.classList.remove('invisible');
+        }
+      }
+
+      envelope.addEventListener('click', function () {
+        if (aberto) return;
+        aberto = true;
+        envelope.classList.add('opened');
+
+        if (playlist.length > 0) {
+          musicControls.classList.add('show');
+          tocarFaixa();
+        }
+
+        setTimeout(function () {
+          envelopeScreen.classList.add('hidden');
+          mostrarPagina(0);
+          cardScreen.classList.add('show');
+        }, 650);
+      });
+
+      backBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (paginaAtual > 0) {
+          paginaAtual--;
+          mostrarPagina(paginaAtual);
+        }
+      });
+
+      cardScreen.addEventListener('click', function () {
+        paginaAtual++;
+   
