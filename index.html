@@ -176,69 +176,7 @@
     .opened .flap { transform: rotateX(180deg); }
     .opened .seal { opacity: 0; transform: translateX(-50%) scale(0.6); }
 
-    /* === TELA 2: MOMENTOS JUNTOS ESSE ANO === */
-    .moments-screen {
-      display: none;
-      width: min(560px, 94vw);
-      flex-direction: column;
-      align-items: center;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .moments-screen.show { display: flex; }
-    .moments-screen.visible { opacity: 1; transform: translateY(0); }
-
-    .moments-title {
-      font-family: 'Dancing Script', cursive;
-      font-size: clamp(2rem, 5.5vw, 2.7rem);
-      font-weight: 700;
-      color: #f6e3ba;
-      margin-bottom: 18px;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-    }
-    .polaroid-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      width: 100%;
-      max-width: 440px;
-      margin-bottom: 24px;
-    }
-    .polaroid {
-      background: #fdf6e3;
-      padding: 8px 8px 22px;
-      border-radius: 3px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
-    }
-    .polaroid img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      display: block;
-      border-radius: 2px;
-    }
-    .polaroid:nth-child(1) { transform: rotate(-3deg); }
-    .polaroid:nth-child(2) { transform: rotate(2.5deg); }
-    .polaroid:nth-child(3) { transform: rotate(2deg); }
-    .polaroid:nth-child(4) { transform: rotate(-2.5deg); }
-
-    .continue-btn {
-      background: linear-gradient(145deg, #d4af37, #a8821d);
-      color: #241008;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 28px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    /* === TELA 3: PAPEL DE CARTA REALISTA + FONTE MANUSCRITA === */
+    /* === TELA 2: PAPEL DE CARTA REALISTA + FONTE MANUSCRITA === */
     .card-screen {
       display: none;
       position: relative;
@@ -255,7 +193,6 @@
       transition: opacity 0.5s ease, transform 0.5s ease;
       overflow: hidden;
 
-      /* Textura realista de papel envelhecido com dobra central */
       background-color: #ead6ae;
       background-image:
         linear-gradient(
@@ -334,7 +271,7 @@
       padding-top: 12px;
     }
 
-    /* === TELA 4: VÍDEO FINAL === */
+    /* === TELA 3: VÍDEO FINAL === */
     .video-section {
       display: none;
       width: 100%;
@@ -400,14 +337,7 @@
       <p class="hint">Clique na carta para abrir</p>
     </div>
 
-    <!-- TELA 2: MOMENTOS JUNTOS ESSE ANO -->
-    <div class="moments-screen" id="momentsScreen">
-      <p class="moments-title">Momentos juntos esse ano</p>
-      <div class="polaroid-grid" id="polaroidGrid"></div>
-      <button type="button" class="continue-btn" id="openLetterBtn">Ler a carta →</button>
-    </div>
-
-    <!-- TELA 3: PÁGINAS DE CARTA ANTIGA -->
+    <!-- TELA 2: PÁGINAS DE CARTA ANTIGA -->
     <div class="card-screen" id="cardScreen">
       <p class="card-text" id="cardText"></p>
       <div class="card-footer">
@@ -416,7 +346,7 @@
       </div>
     </div>
 
-    <!-- TELA 4: VÍDEO FINAL -->
+    <!-- TELA 3: VÍDEO FINAL -->
     <div class="video-section" id="videoSection">
       <div class="video-frame" id="videoFrame"></div>
       <p class="message">Feliz Natal e nosso primeiro mês juntos. Eu te amo demais! 🩷</p>
@@ -446,13 +376,6 @@
         "glue-song.mp3"
       ];
 
-      var fotos = [
-        "foto1.jpg",
-        "foto2.jpg",
-        "foto3.jpg",
-        "foto4.jpg"
-      ];
-
       var YOUTUBE_ID = "";
 
       var paginaAtual = 0;
@@ -463,9 +386,6 @@
       var snow = document.getElementById('snow');
       var envelope = document.getElementById('envelope');
       var envelopeScreen = document.getElementById('envelopeScreen');
-      var momentsScreen = document.getElementById('momentsScreen');
-      var polaroidGrid = document.getElementById('polaroidGrid');
-      var openLetterBtn = document.getElementById('openLetterBtn');
       var cardScreen = document.getElementById('cardScreen');
       var cardText = document.getElementById('cardText');
       var pageCounter = document.getElementById('pageCounter');
@@ -489,18 +409,6 @@
         flake.style.animationDelay = (Math.random() * 6) + 's';
         snow.appendChild(flake);
       }
-
-      // Monta as polaroids somente para as fotos que carregarem
-      fotos.forEach(function (src) {
-        var img = new Image();
-        img.onload = function () {
-          var box = document.createElement('div');
-          box.className = 'polaroid';
-          box.appendChild(img);
-          polaroidGrid.appendChild(box);
-        };
-        img.src = src;
-      });
 
       function tocarFaixa() {
         if (playlist.length === 0) return;
@@ -532,4 +440,81 @@
 
       nextTrackBtn.addEventListener('click', function () {
         if (playlist.length <= 1) return;
-        faixaAtual = (faixaAtual + 1)
+        faixaAtual = (faixaAtual + 1) % playlist.length;
+        audio.volume = 0.65;
+        tocarFaixa();
+      });
+
+      function diminuirEPausarMusica() {
+        var fade = setInterval(function () {
+          if (audio.volume > 0.06) {
+            audio.volume = Math.max(0, audio.volume - 0.06);
+          } else {
+            clearInterval(fade);
+            audio.pause();
+            audio.volume = 0.65;
+            playPauseBtn.textContent = '▶ Tocar';
+          }
+        }, 120);
+      }
+
+      function mostrarPagina(indice) {
+        cardText.style.opacity = '0';
+        setTimeout(function () {
+          cardText.textContent = paginas[indice];
+          pageCounter.textContent = (indice + 1) + ' / ' + paginas.length;
+          cardText.style.opacity = '1';
+        }, 180);
+      }
+
+      function mostrarVideo() {
+        diminuirEPausarMusica();
+        cardScreen.classList.remove('visible');
+        setTimeout(function () {
+          cardScreen.classList.add('hidden');
+          if (YOUTUBE_ID.trim() !== '') {
+            videoFrame.innerHTML =
+              '<iframe src="https://www.youtube.com/embed/' + YOUTUBE_ID + '?autoplay=1&rel=0" ' +
+              'title="Vídeo de Natal" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+          } else {
+            videoFrame.innerHTML = '<p class="placeholder">Seu vídeo vai aparecer aqui quando você colar o link do YouTube 🎬</p>';
+          }
+          videoSection.classList.add('show');
+          setTimeout(function () {
+            videoSection.classList.add('visible');
+          }, 30);
+        }, 420);
+      }
+
+      envelope.addEventListener('click', function () {
+        if (aberto) return;
+        aberto = true;
+        envelope.classList.add('opened');
+
+        if (playlist.length > 0) {
+          musicControls.classList.add('show');
+          tocarFaixa();
+        }
+
+        setTimeout(function () {
+          envelopeScreen.classList.add('hidden');
+          mostrarPagina(0);
+          cardScreen.classList.add('show');
+          setTimeout(function () {
+            cardScreen.classList.add('visible');
+          }, 30);
+        }, 800);
+      });
+
+      cardScreen.addEventListener('click', function () {
+        paginaAtual++;
+        if (paginaAtual < paginas.length) {
+          mostrarPagina(paginaAtual);
+        } else {
+          mostrarVideo();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
