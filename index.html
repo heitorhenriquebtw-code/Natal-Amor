@@ -22,7 +22,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* === FOTOS POLAROID AO FUNDO (SEM ÁRVORE) === */
+    /* === FOTOS POLAROID AO FUNDO === */
     .photos-bg {
       position: fixed;
       top: 0;
@@ -328,14 +328,7 @@
 
   <audio id="bgMusic" preload="auto"></audio>
 
-  <!-- Fotos polaroid ao fundo -->
-  <div class="photos-bg">
-    <div class="bg-photo p1"><img src="foto1.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
-    <div class="bg-photo p2"><img src="foto2.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
-    <div class="bg-photo p3"><img src="foto3.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
-    <div class="bg-photo p4"><img src="foto4.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
-  </div>
-
+  <div class="photos-bg" id="photosBg"></div>
   <div class="snow" id="snow"></div>
 
   <div class="music-controls" id="musicControls">
@@ -344,7 +337,6 @@
   </div>
 
   <div class="stage">
-    <!-- TELA 1: ENVELOPE -->
     <div id="envelopeScreen">
       <p class="intro-text">Feliz Natal, meu amor</p>
       <div class="envelope-wrapper" id="envelope">
@@ -356,7 +348,6 @@
       <p class="hint">Clique na carta para abrir</p>
     </div>
 
-    <!-- TELA 2: PÁGINAS DE CARTA ANTIGA -->
     <div class="card-screen" id="cardScreen">
       <p class="card-text" id="cardText"></p>
       <div class="card-footer">
@@ -365,7 +356,6 @@
       </div>
     </div>
 
-    <!-- TELA 3: VÍDEO FINAL -->
     <div class="video-section" id="videoSection">
       <div class="video-frame" id="videoFrame"></div>
       <p class="message">Feliz Natal e nosso primeiro mês juntos. Eu te amo demais! 🩷</p>
@@ -394,6 +384,25 @@
         "gone-gone-gone.mp3",
         "glue-song.mp3"
       ];
+
+      // Carrega as fotos de forma segura (só exibe as que realmente existirem no GitHub)
+      var fotos = [
+        { src: "foto1.jpg", cls: "p1" },
+        { src: "foto2.jpg", cls: "p2" },
+        { src: "foto3.jpg", cls: "p3" },
+        { src: "foto4.jpg", cls: "p4" }
+      ];
+      var photosBg = document.getElementById('photosBg');
+      fotos.forEach(function (item) {
+        var img = new Image();
+        img.onload = function () {
+          var box = document.createElement('div');
+          box.className = 'bg-photo ' + item.cls;
+          box.appendChild(img);
+          photosBg.appendChild(box);
+        };
+        img.src = item.src;
+      });
 
       var YOUTUBE_ID = "";
 
@@ -522,6 +531,4 @@
             cardScreen.classList.add('visible');
           }, 30);
         }, 800);
-      });
-
-      cardScreen.addEventListener('click', function () {
+      
