@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Uma carta para você 🎄</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -23,12 +23,99 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* === ÁRVORE DE NATAL E FOTOS AO FUNDO === */
+    .tree-bg {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.72;
+    }
+    .tree-container {
+      position: relative;
+      width: min(460px, 96vw);
+      height: min(640px, 94vh);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .tree-star {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      color: #f6d365;
+      text-shadow: 0 0 22px rgba(246, 211, 101, 0.9), 0 0 40px rgba(255, 215, 100, 0.5);
+      animation: starPulse 3s ease-in-out infinite;
+      z-index: 3;
+    }
+    @keyframes starPulse {
+      0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.88; }
+      50% { transform: translateX(-50%) scale(1.12); opacity: 1; }
+    }
+    .tree-svg {
+      width: 100%;
+      height: 92%;
+      filter: drop-shadow(0 0 30px rgba(10, 45, 25, 0.65));
+    }
+    .twinkle {
+      animation: twinkleAnim 2.4s ease-in-out infinite alternate;
+    }
+    .twinkle.d2 { animation-delay: 0.8s; }
+    .twinkle.d3 { animation-delay: 1.6s; }
+    @keyframes twinkleAnim {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
+
+    /* Polaroids penduradas na árvore */
+    .tree-photo {
+      position: absolute;
+      width: clamp(64px, 16vw, 96px);
+      background: #fdf6e3;
+      padding: 5px 5px 16px;
+      border-radius: 2px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+    .tree-photo::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle at 35% 35%, #f6d365, #b58927);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .tree-photo img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      border-radius: 1px;
+    }
+    /* Posições das fotos na árvore */
+    .p1 { top: 28%; left: 32%; transform: rotate(-9deg); }
+    .p2 { top: 43%; right: 20%; transform: rotate(8deg); }
+    .p3 { top: 58%; left: 19%; transform: rotate(6deg); }
+    .p4 { top: 69%; right: 22%; transform: rotate(-7deg); }
+
     /* Neve caindo suave */
-    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
     .flake {
       position: absolute;
       top: -10px;
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(255, 255, 255, 0.72);
       animation: fall linear infinite;
     }
     @keyframes fall {
@@ -47,7 +134,7 @@
     }
     .music-controls.show { display: flex; }
     .music-btn {
-      background: rgba(26, 8, 10, 0.65);
+      background: rgba(26, 8, 10, 0.7);
       border: 1px solid rgba(212, 175, 55, 0.5);
       color: #f6e3ba;
       border-radius: 999px;
@@ -58,11 +145,11 @@
       backdrop-filter: blur(6px);
       transition: background 0.2s ease;
     }
-    .music-btn:hover { background: rgba(92, 16, 24, 0.85); }
+    .music-btn:hover { background: rgba(92, 16, 24, 0.9); }
 
     .stage {
       position: relative;
-      z-index: 1;
+      z-index: 5;
       width: 100%;
       max-width: 720px;
       display: flex;
@@ -73,10 +160,12 @@
 
     /* === TELA 1: ENVELOPE === */
     .intro-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      margin-bottom: 28px;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.1rem, 6vw, 2.9rem);
+      font-weight: 700;
+      margin-bottom: 26px;
       color: #f6e3ba;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
     }
     .envelope-wrapper {
       position: relative;
@@ -94,7 +183,7 @@
         radial-gradient(ellipse at center, rgba(255,250,235,0.4) 0%, rgba(160,125,75,0.35) 100%),
         linear-gradient(145deg, #f3e4c3, #d8be90);
       border-radius: 6px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), inset 0 0 25px rgba(107, 74, 34, 0.28);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(107, 74, 34, 0.28);
       overflow: hidden;
     }
     .envelope-body::before,
@@ -150,14 +239,13 @@
     }
     .label {
       position: absolute;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 2;
       color: #3f2213;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-style: italic;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.75rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -167,12 +255,13 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #e6c989;
-      opacity: 0.9;
+      opacity: 0.95;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
     }
     .opened .flap { transform: rotateX(180deg); }
     .opened .seal { opacity: 0; transform: translateX(-50%) scale(0.6); }
 
-    /* === TELA 2: TEXTURA FÍSICA DE CARTA ANTIGA === */
+    /* === TELA 2: TEXTURA FÍSICA DE CARTA ANTIGA + FONTE MANUSCRITA === */
     .card-screen {
       display: none;
       position: relative;
@@ -189,7 +278,7 @@
       transition: opacity 0.6s ease, transform 0.6s ease;
       overflow: hidden;
 
-      background-color: #ead8b3;
+      background-color: rgba(234, 216, 179, 0.96);
       background-image:
         radial-gradient(ellipse at 20% 15%, rgba(255, 250, 232, 0.55) 0%, transparent 55%),
         radial-gradient(ellipse at 85% 85%, rgba(133, 88, 42, 0.25) 0%, transparent 55%),
@@ -198,7 +287,7 @@
 
       border: 1px solid #b5925c;
       box-shadow:
-        0 26px 60px rgba(0, 0, 0, 0.65),
+        0 26px 60px rgba(0, 0, 0, 0.68),
         inset 0 0 42px rgba(102, 65, 28, 0.38),
         inset 0 0 6px rgba(68, 40, 14, 0.45);
     }
@@ -215,10 +304,10 @@
     .card-text {
       position: relative;
       z-index: 1;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.22rem, 3.6vw, 1.55rem);
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.38rem, 4vw, 1.78rem);
       font-weight: 600;
-      line-height: 1.52;
+      line-height: 1.48;
       color: #2c180c;
       text-shadow: 0 1px 0 rgba(255, 248, 226, 0.45);
       margin: auto 0;
@@ -228,6 +317,7 @@
       position: relative;
       z-index: 1;
       margin-top: 26px;
+      font-family: 'Montserrat', sans-serif;
       font-size: 0.74rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -254,7 +344,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.65);
       border-radius: 12px;
       overflow: hidden;
       border: 2px solid rgba(212, 175, 55, 0.55);
@@ -272,9 +362,10 @@
     }
     .message {
       margin-top: 18px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.85rem;
       color: #f6e3ba;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
     }
 
     .hidden { display: none !important; }
@@ -282,6 +373,39 @@
 </head>
 <body>
 
+  <!-- Árvore de Natal com fotos ao fundo -->
+  <div class="tree-bg">
+    <div class="tree-container">
+      <div class="tree-star">★</div>
+      <svg class="tree-svg" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tronco -->
+        <rect x="176" y="430" width="48" height="60" rx="4" fill="#3a2010" />
+        <!-- Camadas da árvore -->
+        <polygon points="200,36 95,180 305,180" fill="#173e29" opacity="0.92" />
+        <polygon points="200,115 62,300 338,300" fill="#133522" opacity="0.94" />
+        <polygon points="200,210 25,440 375,440" fill="#0f2b1c" opacity="0.96" />
+        <!-- Luzinhas piscando -->
+        <circle class="twinkle" cx="170" cy="145" r="4.5" fill="#ffd97d" />
+        <circle class="twinkle d2" cx="235" cy="160" r="4.5" fill="#ff6b6b" />
+        <circle class="twinkle d3" cx="140" cy="240" r="5" fill="#fff3b0" />
+        <circle class="twinkle" cx="215" cy="225" r="4.5" fill="#ffd97d" />
+        <circle class="twinkle d2" cx="270" cy="270" r="5" fill="#fff3b0" />
+        <circle class="twinkle d3" cx="110" cy="355" r="5.5" fill="#ffd97d" />
+        <circle class="twinkle" cx="185" cy="330" r="5" fill="#ff6b6b" />
+        <circle class="twinkle d2" cx="250" cy="370" r="5.5" fill="#fff3b0" />
+        <circle class="twinkle d3" cx="315" cy="405" r="5" fill="#ffd97d" />
+        <circle class="twinkle" cx="78" cy="410" r="5" fill="#ff6b6b" />
+      </svg>
+
+      <!-- Fotos penduradas (ela só aparece se o arquivo existir) -->
+      <div class="tree-photo p1"><img src="foto1.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
+      <div class="tree-photo p2"><img src="foto2.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
+      <div class="tree-photo p3"><img src="foto3.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
+      <div class="tree-photo p4"><img src="foto4.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
+    </div>
+  </div>
+
+  <!-- Neve caindo -->
   <div class="snow" id="snow"></div>
 
   <!-- Controles discretos de música -->
@@ -377,107 +501,4 @@
 
     function proximaMusica() {
       if (playlist.length <= 1) return;
-      faixaAtual = (faixaAtual + 1) % playlist.length;
-      audio.volume = 0.65;
-      carregarETocarFaixa();
-      document.getElementById('playPauseBtn').textContent = '⏸ Pausar';
-    }
-
-    function diminuirEPausarMusica() {
-      const fade = setInterval(() => {
-        if (audio.volume > 0.06) {
-          audio.volume -= 0.06;
-        } else {
-          clearInterval(fade);
-          audio.pause();
-          audio.volume = 0.65;
-          document.getElementById('playPauseBtn').textContent = '▶ Tocar';
-        }
-      }, 120);
-    }
-
-    // Neve suave
-    const snow = document.getElementById('snow');
-    for (let i = 0; i < 26; i++) {
-      const flake = document.createElement('span');
-      flake.className = 'flake';
-      flake.textContent = '❄';
-      flake.style.left = Math.random() * 100 + 'vw';
-      flake.style.fontSize = (10 + Math.random() * 10) + 'px';
-      flake.style.opacity = (0.3 + Math.random() * 0.6);
-      flake.style.animationDuration = (6 + Math.random() * 8) + 's';
-      flake.style.animationDelay = Math.random() * 6 + 's';
-      snow.appendChild(flake);
-    }
-
-    function abrirCarta() {
-      const env = document.getElementById('envelope');
-      if (env.classList.contains('opened')) return;
-      env.classList.add('opened');
-
-      if (playlist.length > 0) {
-        carregarETocarFaixa();
-        document.getElementById('musicControls').classList.add('show');
-      }
-
-      setTimeout(() => {
-        document.getElementById('envelopeScreen').classList.add('hidden');
-        mostrarPagina(0);
-        const card = document.getElementById('cardScreen');
-        card.classList.add('show');
-        requestAnimationFrame(() => card.classList.add('visible'));
-      }, 850);
-    }
-
-    function mostrarPagina(indice) {
-      const textoEl = document.getElementById('cardText');
-      const contadorEl = document.getElementById('pageCounter');
-      textoEl.style.opacity = '0';
-
-      setTimeout(() => {
-        textoEl.textContent = paginas[indice];
-        contadorEl.textContent = `${indice + 1} / ${paginas.length}`;
-        textoEl.style.opacity = '1';
-      }, 200);
-    }
-
-    function proximaPagina() {
-      paginaAtual++;
-      if (paginaAtual < paginas.length) {
-        mostrarPagina(paginaAtual);
-      } else {
-        mostrarVideo();
-      }
-    }
-
-    function mostrarVideo() {
-      const card = document.getElementById('cardScreen');
-      const videoSection = document.getElementById('videoSection');
-      const videoFrame = document.getElementById('videoFrame');
-
-      diminuirEPausarMusica();
-
-      card.classList.remove('visible');
-      setTimeout(() => {
-        card.classList.add('hidden');
-
-        if (YOUTUBE_ID.trim() !== "") {
-          videoFrame.innerHTML = `
-            <iframe
-              src="https://www.youtube.com/embed/${YOUTUBE_ID}?autoplay=1&rel=0"
-              title="Vídeo de Natal"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowfullscreen>
-            </iframe>
-          `;
-        } else {
-          videoFrame.innerHTML = `<p class="placeholder">Seu vídeo vai aparecer aqui quando você colar o link do YouTube 🎬</p>`;
-        }
-
-        videoSection.classList.add('show');
-        requestAnimationFrame(() => videoSection.classList.add('visible'));
-      }, 450);
-    }
-  </script>
-</body>
-</html>
+      faixaAtual = (faixaAtua
