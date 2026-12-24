@@ -76,7 +76,7 @@
       to { transform: translateY(115vh) rotate(360deg); }
     }
 
-    /* Apenas o nome da música tocando agora */
+    /* Indicador discreto de música tocando */
     .now-playing {
       position: fixed;
       top: 16px;
@@ -96,7 +96,6 @@
       text-overflow: ellipsis;
       pointer-events: none;
     }
-    .now-playing.show { display: block; }
 
     .stage {
       position: relative;
@@ -126,10 +125,7 @@
       perspective: 1100px;
       margin: 0 auto;
       filter: drop-shadow(0 28px 32px rgba(0, 0, 0, 0.72));
-      transition: transform 0.35s ease;
     }
-    .envelope-wrapper:hover { transform: translateY(-4px); }
-
     .envelope-body {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -200,7 +196,7 @@
       background: linear-gradient(180deg, #f3e5c8 0%, #e1c99e 58%, #c7a670 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.8s ease;
       z-index: 4;
       filter: drop-shadow(0 5px 7px rgba(48, 28, 10, 0.35));
     }
@@ -225,7 +221,7 @@
       font-size: 20px;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
       z-index: 5;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.4s ease;
     }
     .label {
       position: absolute;
@@ -250,7 +246,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
     }
     .opened .flap { transform: rotateX(180deg); }
-    .opened .seal { opacity: 0; transform: translateX(-50%) scale(0.6); }
+    .opened .seal { opacity: 0; }
 
     /* === TELA 2: PAPEL DE CARTA REALISTA + FONTE MANUSCRITA === */
     .card-screen {
@@ -264,9 +260,6 @@
       cursor: pointer;
       color: #2f1b0e;
       border-radius: 3px;
-      opacity: 0;
-      transform: translateY(18px) rotate(-0.4deg);
-      transition: opacity 0.5s ease, transform 0.5s ease;
       overflow: hidden;
 
       background-color: #ead6ae;
@@ -316,8 +309,6 @@
       border: 1px solid rgba(112, 74, 34, 0.3);
       pointer-events: none;
     }
-    .card-screen.show { display: flex; }
-    .card-screen.visible { opacity: 1; transform: translateY(0) rotate(-0.4deg); }
 
     .card-text {
       position: relative;
@@ -329,7 +320,6 @@
       color: #2c180c;
       text-shadow: 0 1px 0 rgba(255, 248, 226, 0.45);
       margin: auto 0;
-      transition: opacity 0.25s ease;
     }
     .card-footer {
       position: relative;
@@ -359,22 +349,14 @@
       cursor: pointer;
       padding: 4px 2px;
     }
-    .back-btn:hover { color: #2c180c; }
     .back-btn.invisible { visibility: hidden; pointer-events: none; }
 
     /* === TELA 3: VÍDEO FINAL === */
     .video-section {
       display: none;
       width: 100%;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
     }
-    .video-section.show { display: block; }
-    .video-section.visible { opacity: 1; transform: translateY(0); }
-
     .video-frame {
-      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       background: rgba(0, 0, 0, 0.65);
@@ -400,8 +382,6 @@
       color: #f6e3ba;
       text-shadow: 0 2px 10px rgba(0,0,0,0.6);
     }
-
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -451,82 +431,6 @@
 
     <!-- TELA 3: VÍDEO FINAL -->
     <div class="video-section" id="videoSection">
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para Isadora Brito 🎄</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top, #5c1018 0%, #2b060a 65%, #160204 100%);
-      color: #f8eedc;
-      font-family: 'Montserrat', sans-serif;
-      overflow-x: hidden;
-      padding: 20px;
-    }
-    .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .flake { position: absolute; top: -20px; color: rgba(255,255,255,0.78); animation: fall linear infinite; }
-    @keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
-
-    .stage { position: relative; z-index: 5; width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-
-    .intro-text { font-family: 'Dancing Script', cursive; font-size: 2.5rem; font-weight: 700; margin-bottom: 24px; color: #f6e3ba; }
-    .envelope-wrapper { position: relative; width: 320px; height: 210px; cursor: pointer; margin: 0 auto; }
-    .envelope-body { position: absolute; inset: 0; background: linear-gradient(145deg, #f3e4c3, #d8be90); border-radius: 6px; box-shadow: 0 20px 45px rgba(0,0,0,0.65); }
-    .flap { position: absolute; top: 0; left: 0; width: 100%; height: 115px; background: linear-gradient(180deg, #ead7b2 0%, #cfb384 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform 0.8s ease; z-index: 3; }
-    .seal { position: absolute; top: 90px; left: 50%; transform: translateX(-50%); width: 52px; height: 52px; border-radius: 50%; background: #8e1520; border: 2px solid #d4af37; display: flex; align-items: center; justify-content: center; color: #f6e3ba; font-size: 20px; z-index: 4; transition: opacity 0.4s ease; }
-    .label { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 2; color: #3f2213; font-family: 'Dancing Script', cursive; font-size: 1.65rem; font-weight: 700; white-space: nowrap; }
-    .hint { margin-top: 20px; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: #e6c989; }
-    .opened .flap { transform: rotateX(180deg); }
-    .opened .seal { opacity: 0; }
-
-    .card-screen { display: none; position: relative; width: min(560px, 94vw); min-height: 360px; padding: 40px 30px 26px; flex-direction: column; justify-content: space-between; cursor: pointer; color: #2f1b0e; border-radius: 4px; background-color: #ead8b3; border: 1px solid #b5925c; box-shadow: 0 26px 60px rgba(0,0,0,0.68); }
-    .card-screen.show { display: flex; }
-    .card-text { font-family: 'Dancing Script', cursive; font-size: clamp(1.38rem, 4vw, 1.78rem); font-weight: 600; line-height: 1.48; color: #2c180c; margin: auto 0; }
-    .card-footer { margin-top: 22px; font-family: 'Montserrat', sans-serif; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6b4322; display: flex; justify-content: space-between; border-top: 1px dashed rgba(112,74,34,0.3); padding-top: 12px; }
-
-    .video-section { display: none; width: 100%; }
-    .video-section.show { display: block; }
-    .video-frame { width: 100%; aspect-ratio: 16/9; background: rgba(0,0,0,0.65); border-radius: 12px; overflow: hidden; border: 2px solid rgba(212,175,55,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .video-frame iframe { width: 100%; height: 100%; border: 0; }
-    .placeholder { color: #f6e3ba; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; }
-    .message { margin-top: 18px; font-family: 'Dancing Script', cursive; font-size: 1.85rem; color: #f6e3ba; }
-    .hidden { display: none !important; }
-  </style>
-</head>
-<body>
-  <audio id="bgMusic" preload="auto"></audio>
-  <div class="snow" id="snow"></div>
-
-  <div class="stage">
-    <div id="envelopeScreen">
-      <p class="intro-text">Feliz Natal, meu amor</p>
-      <div class="envelope-wrapper" id="envelope">
-        <div class="envelope-body"></div>
-        <div class="flap"></div>
-        <div class="seal">❤</div>
-        <div class="label">Para: Isadora Brito</div>
-      </div>
-      <p class="hint">Clique na carta para abrir</p>
-    </div>
-
-    <div class="card-screen" id="cardScreen">
-      <p class="card-text" id="cardText"></p>
-      <div class="card-footer">
-        <span id="pageCounter">1 / 10</span>
-        <span>Toque na tela para continuar →</span>
-      </div>
-    </div>
-
-    <div class="video-section" id="videoSection">
       <div class="video-frame" id="videoFrame"></div>
       <p class="message">Feliz Natal e nosso primeiro mês juntos. Eu te amo demais! 🩷</p>
     </div>
@@ -568,25 +472,31 @@
       var cardScreen = document.getElementById('cardScreen');
       var cardText = document.getElementById('cardText');
       var pageCounter = document.getElementById('pageCounter');
+      var backBtn = document.getElementById('backBtn');
       var videoSection = document.getElementById('videoSection');
       var videoFrame = document.getElementById('videoFrame');
+      var nowPlaying = document.getElementById('nowPlaying');
 
       audio.volume = 0.65;
 
+      // Neve
       for (var i = 0; i < 24; i++) {
         var flake = document.createElement('span');
         flake.className = 'flake';
         flake.textContent = '❄';
         flake.style.left = (Math.random() * 100) + 'vw';
-        flake.style.fontSize = (10 + Math.random() * 10) + 'px';
-        flake.animationDuration = (6 + Math.random() * 8) + 's';
+        flake.style.fontSize = (10 + Math.random() * 12) + 'px';
+        flake.style.opacity = (0.35 + Math.random() * 0.55);
         flake.style.animationDuration = (6 + Math.random() * 8) + 's';
         flake.style.animationDelay = (Math.random() * 6) + 's';
         snow.appendChild(flake);
       }
 
       function tocarFaixa() {
+        if (playlist.length === 0) return;
         audio.src = playlist[faixaAtual];
+        nowPlaying.textContent = '♪ Tocando agora';
+        nowPlaying.style.display = 'block';
         audio.play().catch(function () {});
       }
 
@@ -598,85 +508,7 @@
       function mostrarPagina(indice) {
         cardText.textContent = paginas[indice];
         pageCounter.textContent = (indice + 1) + ' / ' + paginas.length;
-      }
-
-      envelope.addEventListener('click', function () {
-        if (aberto) return;
-        aberto = true;
-        envelope.classList.add('opened');
-        tocarFaixa();
-        setTimeout(function () {
-          envelopeScreen.classList.add('hidden');
-          mostrarPagina(0);
-          cardScreen.classList.add('show');
-        }, 700);
-      });
-
-      cardScreen.addEventListener('click', function () {
-        paginaAtual++;
-        if (paginaAtual < paginas.length) {
-          mostrarPagina(paginaAtual);
+        if (indice === 0) {
+          backBtn.classList.add('invisible');
         } else {
-          audio.pause();
-          cardScreen.classList.add('hidden');
-          if (YOUTUBE_ID.trim() !== '') {
-            videoFrame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + YOUTUBE_ID + '?autoplay=1&rel=0" allowfullscreen></iframe>';
-          } else {
-            videoFrame.innerHTML = '<p class="placeholder">Seu vídeo vai aparecer aqui 🎬</p>';
-          }
-          videoSection.classList.add('show');
-        }
-      });
-    });
-  </script>
-</body>
-</html>
-
-Me faz dar ainda mais valor a cada mensagem, cada áudio e cada ligação nossa.",
-        "Eu admiro muito a mulher que você é. Amo seu jeito de lidar com as coisas, seu carinho por mim e pelo nosso relacionamento, o quanto você se esforça e me ama. Você é como uma estrela na minha vida, sua luz me encanta e mesmo quando não consigo vê-la, sei que você está ali comigo. Tenho muita sorte de ter você ao meu lado. Saiba que eu tenho muito orgulho de você e de poder acompanhar quem você está se tornando.",
-        "Agora, meu amor, queria te mostrar algumas coisas, talvez pequenas, mas que eu sempre lembro quando penso em você:",
-        "Primeiro, meu anjo, queria dizer que eu amo a sua voz. Tive o prazer de ouvi-la de diversas maneiras: aquela manha fofa quando você tá me pedindo alguma coisa; uma sensação mais sonolenta e devagar quando você está prestes a dormir; e até aquele suspiro e tom indo pro agudo quando você fica com vergonha. É engraçado, não consigo imaginar minha voz, mas lembro perfeitamente da sua…",
-        "Eu amo a sua covinha unilateral quando você sorri, sério. Isso é impressionante, você consegue ter um sorriso lindo e ao mesmo tempo extremamente fofo. É a marca registrada de quando eu penso em você feliz. Quero ver esse sorriso por toda a eternidade, é a coisa mais linda que existe.",
-        "Tenho que falar das suas expressões. Seu rosto me transmite uma sinceridade enorme: sei quando algo te surpreende porque você sempre encara por um tempo sem piscar, com os olhos mais abertos. Sei quando você sente nojo porque suas bochechas se contraem e você sempre ri em seguida. E também sei quando você fica com vergonha porque você perde as palavras, começa a ficar vermelha e logo começa a rir. Sei de tudo isso porque não consigo tirar os olhos de você, sou completamente apaixonado.",
-        "Quero te dizer que eu te amo muito e estou com muita saudade de você, do seu cheiro, do seu carinho no meu cabelo e da sua mão pequena. Independentemente da distância, eu estou aqui pra te apoiar todos os dias, em tudo de que você precisar. Saiba que seu namorado está aqui pra você e sempre estará se esforçando ao máximo para ter sua companhia e demonstrar todos os dias o quanto eu te amo. Quero que você se sinta feliz todos os dias pela escolha de estar comigo.",
-        "Minha princesa, você é o melhor presente que eu jamais conseguiria pedir, você é o desejo que eu não sabia que seria indispensável, você é o amor que eu nunca imaginei que teria. Pro ano que está por vir, não quero nada material. A única coisa que quero é mais tempo com você. Quero mais risadas, mais planos nossos saindo do papel e quero continuar construindo nossa história com calma, com mais amor e o carinho que sempre tivemos um pelo outro.",
-        "Como eu não podia te entregar um presente em mãos hoje, eu quis transformar um pedacinho de tudo isso em vídeo. Passei um tempo editando cada parte pensando em você e no quanto eu queria te fazer sorrir neste Natal. Agora, meu amor, se ajeita aí e aumenta o som. Novamente, Feliz Natal e nosso primeiro mês de namoro. Eu te amo demais 🩷"
-      ];
-
-      var playlist = [
-        "have-yourself-a-merry-little-christmas.mp3",
-        "fly-me-to-the-moon.mp3",
-        "valentine-laufey.mp3",
-        "gone-gone-gone.mp3",
-        "glue-song.mp3"
-      ];
-
-      var YOUTUBE_ID = "";
-
-      var paginaAtual = 0;
-      var faixaAtual = 0;
-      var aberto = false;
-
-      var audio = document.getElementById('bgMusic');
-      var snow = document.getElementById('snow');
-      var envelope = document.getElementById('envelope');
-      var envelopeScreen = document.getElementById('envelopeScreen');
-      var cardScreen = document.getElementById('cardScreen');
-      var cardText = document.getElementById('cardText');
-      var pageCounter = document.getElementById('pageCounter');
-      var backBtn = document.getElementById('backBtn');
-      var videoSection = document.getElementById('videoSection');
-      var videoFrame = document.getElementById('videoFrame');
-      var nowPlaying = document.getElementById('nowPlaying');
-
-      audio.volume = 0.65;
-
-      // Neve
-      for (var i = 0; i < 28; i++) {
-        var flake = document.createElement('span');
-        flake.className = 'flake';
-        flake.textContent = '❄';
-        flake.style.left = (Math.random() * 100) + 'vw';
-        flake.style.fontSize = (10 + Math.random() * 12) + 'px';
-        flake.style.opacity = (0.35 + Math.random() * 0.55);
-        flake.style.animation
+          backBtn.classList.remove('invisible');
