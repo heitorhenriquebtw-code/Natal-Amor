@@ -461,6 +461,479 @@
       function mostrarPagina(indice) {
         cardText.style.opacity = '0';
         setTimeout(function () {
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Isadora Brito 🎄</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #5c1018 0%, #2b060a 65%, #160204 100%);
+      color: #f8eedc;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      padding: 20px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Neve caindo suave com balanço lateral */
+    .snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .flake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.85);
+      will-change: transform;
+      animation-name: fallSway;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    @keyframes fallSway {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); }
+      25% { transform: translate3d(14px, 28vh, 0) rotate(90deg); }
+      50% { transform: translate3d(-10px, 56vh, 0) rotate(180deg); }
+      75% { transform: translate3d(12px, 84vh, 0) rotate(270deg); }
+      100% { transform: translate3d(-6px, 112vh, 0) rotate(360deg); }
+    }
+
+    /* Controle discreto de música */
+    .music-controls {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      display: none;
+      gap: 8px;
+      align-items: center;
+    }
+    .music-controls.show { display: flex; }
+    .music-btn {
+      background: rgba(26, 8, 10, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #f6e3ba;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* === TELA 1: ENVELOPE === */
+    .intro-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.1rem, 6vw, 2.9rem);
+      font-weight: 700;
+      margin-bottom: 26px;
+      color: #f6e3ba;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+    .envelope-wrapper {
+      position: relative;
+      width: min(340px, 88vw);
+      height: 220px;
+      cursor: pointer;
+      perspective: 1000px;
+      margin: 0 auto;
+    }
+    .envelope-body {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse at center, rgba(255,250,235,0.45) 0%, rgba(160,125,75,0.35) 100%),
+        linear-gradient(145deg, #f3e4c3, #d8be90);
+      border-radius: 6px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(107, 74, 34, 0.28);
+      overflow: hidden;
+    }
+    .envelope-body::before,
+    .envelope-body::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+    .envelope-body::before {
+      left: 0;
+      border-width: 0 0 130px 170px;
+      border-color: transparent transparent #d6bc8d transparent;
+    }
+    .envelope-body::after {
+      right: 0;
+      border-width: 0 170px 130px 0;
+      border-color: transparent transparent #cbb080 transparent;
+    }
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(180deg, #ead7b2 0%, #cfb384 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.8s ease;
+      z-index: 3;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+    }
+    .seal {
+      position: absolute;
+      top: 94px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #b8212d, #6e0f17);
+      border: 2px solid #d4af37;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f6e3ba;
+      font-size: 20px;
+      z-index: 4;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .label {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: #3f2213;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .hint {
+      margin-top: 22px;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e6c989;
+      opacity: 0.95;
+    }
+    .opened .flap { transform: rotateX(180deg); }
+    .opened .seal { opacity: 0; transform: translateX(-50%) scale(0.6); }
+
+    /* === TELA 2: PAPEL DE CARTA REALISTA + FONTE MANUSCRITA === */
+    .card-screen {
+      display: none;
+      position: relative;
+      width: min(560px, 94vw);
+      min-height: 390px;
+      padding: 46px 34px 30px;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      color: #2f1b0e;
+      border-radius: 3px;
+      opacity: 0;
+      transform: translateY(18px) rotate(-0.4deg);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      overflow: hidden;
+
+      background-color: #ead6ae;
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(120, 78, 34, 0.14) 0%,
+          rgba(255, 248, 224, 0.12) 12%,
+          rgba(255, 248, 224, 0.02) 48%,
+          rgba(95, 58, 22, 0.09) 50%,
+          rgba(255, 250, 232, 0.08) 51.5%,
+          rgba(255, 248, 224, 0.02) 88%,
+          rgba(120, 78, 34, 0.14) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(110, 68, 28, 0.16) 0%,
+          rgba(255, 250, 230, 0.1) 14%,
+          rgba(255, 250, 230, 0) 49%,
+          rgba(90, 54, 20, 0.08) 50%,
+          rgba(255, 250, 232, 0.1) 51%,
+          rgba(255, 250, 230, 0) 86%,
+          rgba(110, 68, 28, 0.18) 100%
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(115, 76, 36, 0.035) 0px,
+          rgba(115, 76, 36, 0.035) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(ellipse at 18% 12%, rgba(255, 250, 232, 0.65) 0%, transparent 52%),
+        radial-gradient(ellipse at 82% 88%, rgba(133, 88, 42, 0.28) 0%, transparent 55%),
+        radial-gradient(ellipse at center, transparent 52%, rgba(88, 52, 20, 0.42) 100%);
+
+      border: 1px solid #9f7943;
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.72),
+        0 2px 0 #d5bc8f,
+        inset 0 0 48px rgba(95, 58, 22, 0.42),
+        inset 0 0 10px rgba(62, 34, 10, 0.48);
+    }
+    .card-screen::before {
+      content: '';
+      position: absolute;
+      top: 12px; left: 12px; right: 12px; bottom: 12px;
+      border: 1px solid rgba(112, 74, 34, 0.3);
+      pointer-events: none;
+    }
+    .card-screen.show { display: flex; }
+    .card-screen.visible { opacity: 1; transform: translateY(0) rotate(-0.4deg); }
+
+    .card-text {
+      position: relative;
+      z-index: 1;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.38rem, 4vw, 1.78rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: #2c180c;
+      text-shadow: 0 1px 0 rgba(255, 248, 226, 0.45);
+      margin: auto 0;
+      transition: opacity 0.25s ease;
+    }
+    .card-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 26px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b4322;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed rgba(112, 74, 34, 0.32);
+      padding-top: 12px;
+    }
+
+    /* === TELA 3: VÍDEO FINAL === */
+    .video-section {
+      display: none;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .video-section.show { display: block; }
+    .video-section.visible { opacity: 1; transform: translateY(0); }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: rgba(0, 0, 0, 0.65);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .video-frame iframe { width: 100%; height: 100%; border: 0; }
+    .placeholder {
+      color: #f6e3ba;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+    }
+    .message {
+      margin-top: 18px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.85rem;
+      color: #f6e3ba;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" preload="auto"></audio>
+
+  <div class="snow" id="snow"></div>
+
+  <div class="music-controls" id="musicControls">
+    <button type="button" class="music-btn" id="playPauseBtn">⏸ Pausar</button>
+    <button type="button" class="music-btn" id="nextTrackBtn">⏭ Próxima</button>
+  </div>
+
+  <div class="stage">
+    <!-- TELA 1: ENVELOPE -->
+    <div id="envelopeScreen">
+      <p class="intro-text">Feliz Natal, meu amor</p>
+      <div class="envelope-wrapper" id="envelope">
+        <div class="envelope-body"></div>
+        <div class="flap"></div>
+        <div class="seal">❤</div>
+        <div class="label">Para: Isadora Brito</div>
+      </div>
+      <p class="hint">Clique na carta para abrir</p>
+    </div>
+
+    <!-- TELA 2: PÁGINAS DE CARTA ANTIGA -->
+    <div class="card-screen" id="cardScreen">
+      <p class="card-text" id="cardText"></p>
+      <div class="card-footer">
+        <span id="pageCounter">1 / 10</span>
+        <span>Toque na tela para continuar →</span>
+      </div>
+    </div>
+
+    <!-- TELA 3: VÍDEO FINAL -->
+    <div class="video-section" id="videoSection">
+      <div class="video-frame" id="videoFrame"></div>
+      <p class="message">Feliz Natal e nosso primeiro mês juntos. Eu te amo demais! 🩷</p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var paginas = [
+        "Feliz Natal, e ao nosso primeiro mês juntos oficialmente namorando, meu amor! Eu queria muito que essa carta estivesse chegando fisicamente nas suas mãos hoje, com cheiro de papel, letra de verdade e eu do seu lado esperando você abrir. Como não dá pra fazer isso agora, eu quis inventar um jeito de chegar até você — mesmo de longe — e deixar registrado um pouquinho do que eu tenho sentido. Obrigado por abrir isso e por tirar um tempinho só pra nós dois hoje. Tenho certeza de que ano que vem estaremos abraçados nesse dia, passando tempo juntos.",
+        "Não vou fingir que é fácil passar uma data como o Natal longe de você. Apesar de eu não gostar muito de festas, não vou negar que a imagem de nós dois juntos em um lugar com neve e seu rosto refletindo a luz da lua, das estrelas e das luzes de Natal já passou pela minha cabeça milhares de vezes. Nunca imaginaria que a distância ia doer tanto, mas pude ter certeza de uma coisa: ela não diminui o que eu sinto por você, só escancara como eu te amo e não consigo imaginar um futuro sem você. Me faz dar ainda mais valor a cada mensagem, cada áudio e cada ligação nossa.",
+        "Eu admiro muito a mulher que você é. Amo seu jeito de lidar com as coisas, seu carinho por mim e pelo nosso relacionamento, o quanto você se esforça e me ama. Você é como uma estrela na minha vida, sua luz me encanta e mesmo quando não consigo vê-la, sei que você está ali comigo. Tenho muita sorte de ter você ao meu lado. Saiba que eu tenho muito orgulho de você e de poder acompanhar quem você está se tornando.",
+        "Agora, meu amor, queria te mostrar algumas coisas, talvez pequenas, mas que eu sempre lembro quando penso em você:",
+        "Primeiro, meu anjo, queria dizer que eu amo a sua voz. Tive o prazer de ouvi-la de diversas maneiras: aquela manha fofa quando você tá me pedindo alguma coisa; uma sensação mais sonolenta e devagar quando você está prestes a dormir; e até aquele suspiro e tom indo pro agudo quando você fica com vergonha. É engraçado, não consigo imaginar minha voz, mas lembro perfeitamente da sua…",
+        "Eu amo a sua covinha unilateral quando você sorri, sério. Isso é impressionante, você consegue ter um sorriso lindo e ao mesmo tempo extremamente fofo. É a marca registrada de quando eu penso em você feliz. Quero ver esse sorriso por toda a eternidade, é a coisa mais linda que existe.",
+        "Tenho que falar das suas expressões. Seu rosto me transmite uma sinceridade enorme: sei quando algo te surpreende porque você sempre encara por um tempo sem piscar, com os olhos mais abertos. Sei quando você sente nojo porque suas bochechas se contraem e você sempre ri em seguida. E também sei quando você fica com vergonha porque você perde as palavras, começa a ficar vermelha e logo começa a rir. Sei de tudo isso porque não consigo tirar os olhos de você, sou completamente apaixonado.",
+        "Quero te dizer que eu te amo muito e estou com muita saudade de você, do seu cheiro, do seu carinho no meu cabelo e da sua mão pequena. Independentemente da distância, eu estou aqui pra te apoiar todos os dias, em tudo de que você precisar. Saiba que seu namorado está aqui pra você e sempre estará se esforçando ao máximo para ter sua companhia e demonstrar todos os dias o quanto eu te amo. Quero que você se sinta feliz todos os dias pela escolha de estar comigo.",
+        "Minha princesa, você é o melhor presente que eu jamais conseguiria pedir, você é o desejo que eu não sabia que seria indispensável, você é o amor que eu nunca imaginei que teria. Pro ano que está por vir, não quero nada material. A única coisa que quero é mais tempo com você. Quero mais risadas, mais planos nossos saindo do papel e quero continuar construindo nossa história com calma, com mais amor e o carinho que sempre tivemos um pelo outro.",
+        "Como eu não podia te entregar um presente em mãos hoje, eu quis transformar um pedacinho de tudo isso em vídeo. Passei um tempo editando cada parte pensando em você e no quanto eu queria te fazer sorrir neste Natal. Agora, meu amor, se ajeita aí e aumenta o som. Novamente, Feliz Natal e nosso primeiro mês de namoro. Eu te amo demais 🩷"
+      ];
+
+      var playlist = [
+        "have-yourself-a-merry-little-christmas.mp3",
+        "fly-me-to-the-moon.mp3",
+        "valentine-laufey.mp3",
+        "gone-gone-gone.mp3",
+        "glue-song.mp3"
+      ];
+
+      var YOUTUBE_ID = "";
+
+      var paginaAtual = 0;
+      var faixaAtual = 0;
+      var aberto = false;
+
+      var audio = document.getElementById('bgMusic');
+      var snow = document.getElementById('snow');
+      var envelope = document.getElementById('envelope');
+      var envelopeScreen = document.getElementById('envelopeScreen');
+      var cardScreen = document.getElementById('cardScreen');
+      var cardText = document.getElementById('cardText');
+      var pageCounter = document.getElementById('pageCounter');
+      var videoSection = document.getElementById('videoSection');
+      var videoFrame = document.getElementById('videoFrame');
+      var musicControls = document.getElementById('musicControls');
+      var playPauseBtn = document.getElementById('playPauseBtn');
+      var nextTrackBtn = document.getElementById('nextTrackBtn');
+
+      audio.volume = 0.65;
+
+      // Neve variada e suave (flocos e pontinhos com profundidades diferentes)
+      var simbolos = ['❄', '❅', '•', '•', '❄'];
+      for (var i = 0; i < 36; i++) {
+        var flake = document.createElement('span');
+        var simbolo = simbolos[i % simbolos.length];
+        flake.className = 'flake';
+        flake.textContent = simbolo;
+        flake.style.left = (Math.random() * 100) + 'vw';
+        flake.style.fontSize = (simbolo === '•' ? (8 + Math.random() * 10) : (9 + Math.random() * 11)) + 'px';
+        flake.style.opacity = (0.28 + Math.random() * 0.62);
+        flake.style.animationDuration = (7 + Math.random() * 9) + 's';
+        flake.style.animationDelay = (-Math.random() * 12) + 's';
+        snow.appendChild(flake);
+      }
+
+      function tocarFaixa() {
+        if (playlist.length === 0) return;
+        audio.src = playlist[faixaAtual];
+        var promise = audio.play();
+        if (promise !== undefined) {
+          promise.then(function () {
+            playPauseBtn.textContent = '⏸ Pausar';
+          }).catch(function () {
+            playPauseBtn.textContent = '▶ Tocar';
+          });
+        }
+      }
+
+      audio.addEventListener('ended', function () {
+        faixaAtual = (faixaAtual + 1) % playlist.length;
+        tocarFaixa();
+      });
+
+      playPauseBtn.addEventListener('click', function () {
+        if (audio.paused) {
+          audio.play().catch(function () {});
+          playPauseBtn.textContent = '⏸ Pausar';
+        } else {
+          audio.pause();
+          playPauseBtn.textContent = '▶ Tocar';
+        }
+      });
+
+      nextTrackBtn.addEventListener('click', function () {
+        if (playlist.length <= 1) return;
+        faixaAtual = (faixaAtual + 1) % playlist.length;
+        audio.volume = 0.65;
+        tocarFaixa();
+      });
+
+      function diminuirEPausarMusica() {
+        var fade = setInterval(function () {
+          if (audio.volume > 0.06) {
+            audio.volume = Math.max(0, audio.volume - 0.06);
+          } else {
+            clearInterval(fade);
+            audio.pause();
+            audio.volume = 0.65;
+            playPauseBtn.textContent = '▶ Tocar';
+          }
+        }, 120);
+      }
+
+      function mostrarPagina(indice) {
+        cardText.style.opacity = '0';
+        setTimeout(function () {
           cardText.textContent = paginas[indice];
           pageCounter.textContent = (indice + 1) + ' / ' + paginas.length;
           cardText.style.opacity = '1';
@@ -488,6 +961,27 @@
 
       envelope.addEventListener('click', function () {
         if (aberto) return;
+        aberto = true;
+        envelope.classList.add('opened');
+
+        if (playlist.length > 0) {
+          musicControls.classList.add('show');
+          tocarFaixa();
+        }
+
+        setTimeout(function () {
+          envelopeScreen.classList.add('hidden');
+          mostrarPagina(0);
+          cardScreen.classList.add('show');
+          setTimeout(function () {
+            cardScreen.classList.add('visible');
+          }, 30);
+        }, 800);
+      });
+
+      cardScreen.addEventListener('click', function () {
+     
+aberto) return;
         aberto = true;
         envelope.classList.add('opened');
 
