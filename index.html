@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Uma carta para você 🎄</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -19,14 +19,16 @@
       font-family: 'Montserrat', sans-serif;
       overflow-x: hidden;
       padding: 20px;
-      user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
     /* === ÁRVORE DE NATAL E FOTOS AO FUNDO === */
     .tree-bg {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -64,9 +66,7 @@
       height: 92%;
       filter: drop-shadow(0 0 30px rgba(10, 45, 25, 0.65));
     }
-    .twinkle {
-      animation: twinkleAnim 2.4s ease-in-out infinite alternate;
-    }
+    .twinkle { animation: twinkleAnim 2.4s ease-in-out infinite alternate; }
     .twinkle.d2 { animation-delay: 0.8s; }
     .twinkle.d3 { animation-delay: 1.6s; }
     @keyframes twinkleAnim {
@@ -83,7 +83,6 @@
       border-radius: 2px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
       z-index: 2;
-      transition: transform 0.3s ease;
     }
     .tree-photo::before {
       content: '';
@@ -104,25 +103,32 @@
       display: block;
       border-radius: 1px;
     }
-    /* Posições das fotos na árvore */
     .p1 { top: 28%; left: 32%; transform: rotate(-9deg); }
     .p2 { top: 43%; right: 20%; transform: rotate(8deg); }
     .p3 { top: 58%; left: 19%; transform: rotate(6deg); }
     .p4 { top: 69%; right: 22%; transform: rotate(-7deg); }
 
     /* Neve caindo suave */
-    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
     .flake {
       position: absolute;
-      top: -10px;
-      color: rgba(255, 255, 255, 0.72);
+      top: -20px;
+      color: rgba(255, 255, 255, 0.78);
       animation: fall linear infinite;
     }
     @keyframes fall {
-      to { transform: translateY(110vh) rotate(360deg); }
+      to { transform: translateY(115vh) rotate(360deg); }
     }
 
-    /* Controle discreto de música no canto superior direito */
+    /* Controle discreto de música */
     .music-controls {
       position: fixed;
       top: 16px;
@@ -134,18 +140,15 @@
     }
     .music-controls.show { display: flex; }
     .music-btn {
-      background: rgba(26, 8, 10, 0.7);
-      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(26, 8, 10, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.55);
       color: #f6e3ba;
       border-radius: 999px;
       padding: 8px 14px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       letter-spacing: 0.04em;
       cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: background 0.2s ease;
     }
-    .music-btn:hover { background: rgba(92, 16, 24, 0.9); }
 
     .stage {
       position: relative;
@@ -173,14 +176,13 @@
       height: 220px;
       cursor: pointer;
       perspective: 1000px;
-      transition: transform 0.3s ease;
+      margin: 0 auto;
     }
-    .envelope-wrapper:hover { transform: translateY(-4px); }
     .envelope-body {
       position: absolute;
-      inset: 0;
+      top: 0; left: 0; right: 0; bottom: 0;
       background:
-        radial-gradient(ellipse at center, rgba(255,250,235,0.4) 0%, rgba(160,125,75,0.35) 100%),
+        radial-gradient(ellipse at center, rgba(255,250,235,0.45) 0%, rgba(160,125,75,0.35) 100%),
         linear-gradient(145deg, #f3e4c3, #d8be90);
       border-radius: 6px;
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(107, 74, 34, 0.28);
@@ -214,13 +216,13 @@
       background: linear-gradient(180deg, #ead7b2 0%, #cfb384 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.8s ease;
       z-index: 3;
       box-shadow: 0 6px 12px rgba(0,0,0,0.18);
     }
     .seal {
       position: absolute;
-      top: 96px;
+      top: 94px;
       left: 50%;
       transform: translateX(-50%);
       width: 54px;
@@ -256,12 +258,11 @@
       text-transform: uppercase;
       color: #e6c989;
       opacity: 0.95;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
     }
     .opened .flap { transform: rotateX(180deg); }
     .opened .seal { opacity: 0; transform: translateX(-50%) scale(0.6); }
 
-    /* === TELA 2: TEXTURA FÍSICA DE CARTA ANTIGA + FONTE MANUSCRITA === */
+    /* === TELA 2: CARTA ANTIGA + FONTE MANUSCRITA === */
     .card-screen {
       display: none;
       position: relative;
@@ -275,15 +276,22 @@
       border-radius: 4px;
       opacity: 0;
       transform: translateY(18px) rotate(-0.4deg);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease;
       overflow: hidden;
 
-      background-color: rgba(234, 216, 179, 0.96);
+      /* Textura de papel antigo feita só com gradientes CSS puros */
+      background-color: #ead8b3;
       background-image:
-        radial-gradient(ellipse at 20% 15%, rgba(255, 250, 232, 0.55) 0%, transparent 55%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(110, 74, 34, 0.03) 0px,
+          rgba(110, 74, 34, 0.03) 2px,
+          transparent 2px,
+          transparent 5px
+        ),
+        radial-gradient(ellipse at 20% 15%, rgba(255, 250, 232, 0.6) 0%, transparent 55%),
         radial-gradient(ellipse at 85% 85%, rgba(133, 88, 42, 0.25) 0%, transparent 55%),
-        radial-gradient(ellipse at center, transparent 58%, rgba(97, 60, 24, 0.34) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.18'/%3E%3C/svg%3E");
+        radial-gradient(ellipse at center, transparent 58%, rgba(97, 60, 24, 0.36) 100%);
 
       border: 1px solid #b5925c;
       box-shadow:
@@ -294,7 +302,7 @@
     .card-screen::before {
       content: '';
       position: absolute;
-      inset: 12px;
+      top: 12px; left: 12px; right: 12px; bottom: 12px;
       border: 1px solid rgba(112, 74, 34, 0.28);
       pointer-events: none;
     }
@@ -311,7 +319,7 @@
       color: #2c180c;
       text-shadow: 0 1px 0 rgba(255, 248, 226, 0.45);
       margin: auto 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
     }
     .card-footer {
       position: relative;
@@ -373,18 +381,18 @@
 </head>
 <body>
 
+  <!-- Áudio nativo para maior compatibilidade com tablet/celular -->
+  <audio id="bgMusic" preload="auto"></audio>
+
   <!-- Árvore de Natal com fotos ao fundo -->
   <div class="tree-bg">
     <div class="tree-container">
       <div class="tree-star">★</div>
       <svg class="tree-svg" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Tronco -->
         <rect x="176" y="430" width="48" height="60" rx="4" fill="#3a2010" />
-        <!-- Camadas da árvore -->
         <polygon points="200,36 95,180 305,180" fill="#173e29" opacity="0.92" />
         <polygon points="200,115 62,300 338,300" fill="#133522" opacity="0.94" />
         <polygon points="200,210 25,440 375,440" fill="#0f2b1c" opacity="0.96" />
-        <!-- Luzinhas piscando -->
         <circle class="twinkle" cx="170" cy="145" r="4.5" fill="#ffd97d" />
         <circle class="twinkle d2" cx="235" cy="160" r="4.5" fill="#ff6b6b" />
         <circle class="twinkle d3" cx="140" cy="240" r="5" fill="#fff3b0" />
@@ -397,7 +405,7 @@
         <circle class="twinkle" cx="78" cy="410" r="5" fill="#ff6b6b" />
       </svg>
 
-      <!-- Fotos penduradas (ela só aparece se o arquivo existir) -->
+      <!-- Fotos penduradas (somem sozinhas se não existirem no GitHub) -->
       <div class="tree-photo p1"><img src="foto1.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
       <div class="tree-photo p2"><img src="foto2.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
       <div class="tree-photo p3"><img src="foto3.jpg" alt="" onerror="this.parentElement.style.display='none'"></div>
@@ -410,15 +418,15 @@
 
   <!-- Controles discretos de música -->
   <div class="music-controls" id="musicControls">
-    <button class="music-btn" id="playPauseBtn" onclick="toggleMusica()">⏸ Pausar</button>
-    <button class="music-btn" id="nextTrackBtn" onclick="proximaMusica()">⏭ Próxima</button>
+    <button type="button" class="music-btn" id="playPauseBtn">⏸ Pausar</button>
+    <button type="button" class="music-btn" id="nextTrackBtn">⏭ Próxima</button>
   </div>
 
   <div class="stage">
     <!-- TELA 1: ENVELOPE -->
     <div id="envelopeScreen">
       <p class="intro-text">Feliz Natal, meu amor</p>
-      <div class="envelope-wrapper" id="envelope" onclick="abrirCarta()">
+      <div class="envelope-wrapper" id="envelope">
         <div class="envelope-body"></div>
         <div class="flap"></div>
         <div class="seal">❤</div>
@@ -428,7 +436,7 @@
     </div>
 
     <!-- TELA 2: PÁGINAS DE CARTA ANTIGA -->
-    <div class="card-screen" id="cardScreen" onclick="proximaPagina()">
+    <div class="card-screen" id="cardScreen">
       <p class="card-text" id="cardText"></p>
       <div class="card-footer">
         <span id="pageCounter">1 / 10</span>
@@ -444,61 +452,57 @@
   </div>
 
   <script>
-    // 1. AS 10 PÁGINAS DA SUA CARTA (já revisadas)
-    const paginas = [
-      "Feliz Natal, e ao nosso primeiro mês juntos oficialmente namorando, meu amor! Eu queria muito que essa carta estivesse chegando fisicamente nas suas mãos hoje, com cheiro de papel, letra de verdade e eu do seu lado esperando você abrir. Como não dá pra fazer isso agora, eu quis inventar um jeito de chegar até você — mesmo de longe — e deixar registrado um pouquinho do que eu tenho sentido. Obrigado por abrir isso e por tirar um tempinho só pra nós dois hoje. Tenho certeza de que ano que vem estaremos abraçados nesse dia, passando tempo juntos.",
-      "Não vou fingir que é fácil passar uma data como o Natal longe de você. Apesar de eu não gostar muito de festas, não vou negar que a imagem de nós dois juntos em um lugar com neve e seu rosto refletindo a luz da lua, das estrelas e das luzes de Natal já passou pela minha cabeça milhares de vezes. Nunca imaginaria que a distância ia doer tanto, mas pude ter certeza de uma coisa: ela não diminui o que eu sinto por você, só escancara como eu te amo e não consigo imaginar um futuro sem você. Me faz dar ainda mais valor a cada mensagem, cada áudio e cada ligação nossa.",
-      "Eu admiro muito a mulher que você é. Amo seu jeito de lidar com as coisas, seu carinho por mim e pelo nosso relacionamento, o quanto você se esforça e me ama. Você é como uma estrela na minha vida, sua luz me encanta e mesmo quando não consigo vê-la, sei que você está ali comigo. Tenho muita sorte de ter você ao meu lado. Saiba que eu tenho muito orgulho de você e de poder acompanhar quem você está se tornando.",
-      "Agora, meu amor, queria te mostrar algumas coisas, talvez pequenas, mas que eu sempre lembro quando penso em você:",
-      "Primeiro, meu anjo, queria dizer que eu amo a sua voz. Tive o prazer de ouvi-la de diversas maneiras: aquela manha fofa quando você tá me pedindo alguma coisa; uma sensação mais sonolenta e devagar quando você está prestes a dormir; e até aquele suspiro e tom indo pro agudo quando você fica com vergonha. É engraçado, não consigo imaginar minha voz, mas lembro perfeitamente da sua…",
-      "Eu amo a sua covinha unilateral quando você sorri, sério. Isso é impressionante, você consegue ter um sorriso lindo e ao mesmo tempo extremamente fofo. É a marca registrada de quando eu penso em você feliz. Quero ver esse sorriso por toda a eternidade, é a coisa mais linda que existe.",
-      "Tenho que falar das suas expressões. Seu rosto me transmite uma sinceridade enorme: sei quando algo te surpreende porque você sempre encara por um tempo sem piscar, com os olhos mais abertos. Sei quando você sente nojo porque suas bochechas se contraem e você sempre ri em seguida. E também sei quando você fica com vergonha porque você perde as palavras, começa a ficar vermelha e logo começa a rir. Sei de tudo isso porque não consigo tirar os olhos de você, sou completamente apaixonado.",
-      "Quero te dizer que eu te amo muito e estou com muita saudade de você, do seu cheiro, do seu carinho no meu cabelo e da sua mão pequena. Independentemente da distância, eu estou aqui pra te apoiar todos os dias, em tudo de que você precisar. Saiba que seu namorado está aqui pra você e sempre estará se esforçando ao máximo para ter sua companhia e demonstrar todos os dias o quanto eu te amo. Quero que você se sinta feliz todos os dias pela escolha de estar comigo.",
-      "Minha princesa, você é o melhor presente que eu jamais conseguiria pedir, você é o desejo que eu não sabia que seria indispensável, você é o amor que eu nunca imaginei que teria. Pro ano que está por vir, não quero nada material. A única coisa que quero é mais tempo com você. Quero mais risadas, mais planos nossos saindo do papel e quero continuar construindo nossa história com calma, com mais amor e o carinho que sempre tivemos um pelo outro.",
-      "Como eu não podia te entregar um presente em mãos hoje, eu quis transformar um pedacinho de tudo isso em vídeo. Passei um tempo editando cada parte pensando em você e no quanto eu queria te fazer sorrir neste Natal. Agora, meu amor, se ajeita aí e aumenta o som. Novamente, Feliz Natal e nosso primeiro mês de namoro. Eu te amo demais 🩷"
-    ];
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. AS 10 PÁGINAS DA SUA CARTA (já revisadas)
+      var paginas = [
+        "Feliz Natal, e ao nosso primeiro mês juntos oficialmente namorando, meu amor! Eu queria muito que essa carta estivesse chegando fisicamente nas suas mãos hoje, com cheiro de papel, letra de verdade e eu do seu lado esperando você abrir. Como não dá pra fazer isso agora, eu quis inventar um jeito de chegar até você — mesmo de longe — e deixar registrado um pouquinho do que eu tenho sentido. Obrigado por abrir isso e por tirar um tempinho só pra nós dois hoje. Tenho certeza de que ano que vem estaremos abraçados nesse dia, passando tempo juntos.",
+        "Não vou fingir que é fácil passar uma data como o Natal longe de você. Apesar de eu não gostar muito de festas, não vou negar que a imagem de nós dois juntos em um lugar com neve e seu rosto refletindo a luz da lua, das estrelas e das luzes de Natal já passou pela minha cabeça milhares de vezes. Nunca imaginaria que a distância ia doer tanto, mas pude ter certeza de uma coisa: ela não diminui o que eu sinto por você, só escancara como eu te amo e não consigo imaginar um futuro sem você. Me faz dar ainda mais valor a cada mensagem, cada áudio e cada ligação nossa.",
+        "Eu admiro muito a mulher que você é. Amo seu jeito de lidar com as coisas, seu carinho por mim e pelo nosso relacionamento, o quanto você se esforça e me ama. Você é como uma estrela na minha vida, sua luz me encanta e mesmo quando não consigo vê-la, sei que você está ali comigo. Tenho muita sorte de ter você ao meu lado. Saiba que eu tenho muito orgulho de você e de poder acompanhar quem você está se tornando.",
+        "Agora, meu amor, queria te mostrar algumas coisas, talvez pequenas, mas que eu sempre lembro quando penso em você:",
+        "Primeiro, meu anjo, queria dizer que eu amo a sua voz. Tive o prazer de ouvi-la de diversas maneiras: aquela manha fofa quando você tá me pedindo alguma coisa; uma sensação mais sonolenta e devagar quando você está prestes a dormir; e até aquele suspiro e tom indo pro agudo quando você fica com vergonha. É engraçado, não consigo imaginar minha voz, mas lembro perfeitamente da sua…",
+        "Eu amo a sua covinha unilateral quando você sorri, sério. Isso é impressionante, você consegue ter um sorriso lindo e ao mesmo tempo extremamente fofo. É a marca registrada de quando eu penso em você feliz. Quero ver esse sorriso por toda a eternidade, é a coisa mais linda que existe.",
+        "Tenho que falar das suas expressões. Seu rosto me transmite uma sinceridade enorme: sei quando algo te surpreende porque você sempre encara por um tempo sem piscar, com os olhos mais abertos. Sei quando você sente nojo porque suas bochechas se contraem e você sempre ri em seguida. E também sei quando você fica com vergonha porque você perde as palavras, começa a ficar vermelha e logo começa a rir. Sei de tudo isso porque não consigo tirar os olhos de você, sou completamente apaixonado.",
+        "Quero te dizer que eu te amo muito e estou com muita saudade de você, do seu cheiro, do seu carinho no meu cabelo e da sua mão pequena. Independentemente da distância, eu estou aqui pra te apoiar todos os dias, em tudo de que você precisar. Saiba que seu namorado está aqui pra você e sempre estará se esforçando ao máximo para ter sua companhia e demonstrar todos os dias o quanto eu te amo. Quero que você se sinta feliz todos os dias pela escolha de estar comigo.",
+        "Minha princesa, você é o melhor presente que eu jamais conseguiria pedir, você é o desejo que eu não sabia que seria indispensável, você é o amor que eu nunca imaginei que teria. Pro ano que está por vir, não quero nada material. A única coisa que quero é mais tempo com você. Quero mais risadas, mais planos nossos saindo do papel e quero continuar construindo nossa história com calma, com mais amor e o carinho que sempre tivemos um pelo outro.",
+        "Como eu não podia te entregar um presente em mãos hoje, eu quis transformar um pedacinho de tudo isso em vídeo. Passei um tempo editando cada parte pensando em você e no quanto eu queria te fazer sorrir neste Natal. Agora, meu amor, se ajeita aí e aumenta o som. Novamente, Feliz Natal e nosso primeiro mês de namoro. Eu te amo demais 🩷"
+      ];
 
-    // 2. SUA PLAYLIST (arquivos .mp3 na mesma pasta do GitHub)
-    const playlist = [
-      "have-yourself-a-merry-little-christmas.mp3",
-      "fly-me-to-the-moon.mp3",
-      "valentine-laufey.mp3",
-      "gone-gone-gone.mp3",
-      "glue-song.mp3"
-    ];
+      // 2. SUA PLAYLIST (arquivos .mp3 na mesma pasta do GitHub)
+      var playlist = [
+        "have-yourself-a-merry-little-christmas.mp3",
+        "fly-me-to-the-moon.mp3",
+        "valentine-laufey.mp3",
+        "gone-gone-gone.mp3",
+        "glue-song.mp3"
+      ];
 
-    // 3. QUANDO O VÍDEO ESTIVER PRONTO, COLE O ID DO YOUTUBE AQUI
-    const YOUTUBE_ID = "";
+      // 3. QUANDO O VÍDEO ESTIVER PRONTO, COLE O ID DO YOUTUBE AQUI
+      var YOUTUBE_ID = "";
 
-    let paginaAtual = 0;
-    let faixaAtual = 0;
-    const audio = new Audio();
-    audio.volume = 0.65;
+      var paginaAtual = 0;
+      var faixaAtual = 0;
+      var aberto = false;
 
-    audio.addEventListener('ended', () => {
-      faixaAtual = (faixaAtual + 1) % playlist.length;
-      carregarETocarFaixa();
-    });
+      var audio = document.getElementById('bgMusic');
+      var snow = document.getElementById('snow');
+      var envelope = document.getElementById('envelope');
+      var envelopeScreen = document.getElementById('envelopeScreen');
+      var cardScreen = document.getElementById('cardScreen');
+      var cardText = document.getElementById('cardText');
+      var pageCounter = document.getElementById('pageCounter');
+      var videoSection = document.getElementById('videoSection');
+      var videoFrame = document.getElementById('videoFrame');
+      var musicControls = document.getElementById('musicControls');
+      var playPauseBtn = document.getElementById('playPauseBtn');
+      var nextTrackBtn = document.getElementById('nextTrackBtn');
 
-    function carregarETocarFaixa() {
-      if (playlist.length === 0) return;
-      audio.src = playlist[faixaAtual];
-      audio.play().catch(() => {
-        document.getElementById('playPauseBtn').textContent = '▶ Tocar';
-      });
-    }
+      audio.volume = 0.65;
 
-    function toggleMusica() {
-      const btn = document.getElementById('playPauseBtn');
-      if (audio.paused) {
-        audio.play();
-        btn.textContent = '⏸ Pausar';
-      } else {
-        audio.pause();
-        btn.textContent = '▶ Tocar';
-      }
-    }
-
-    function proximaMusica() {
-      if (playlist.length <= 1) return;
-      faixaAtual = (faixaAtua
+      // Cria a neve
+      for (var i = 0; i < 28; i++) {
+        var flake = document.createElement('span');
+        flake.className = 'flake';
+        flake.textContent = '❄';
+        flake.style.left = (Math.random() * 100) + 'vw';
+        flake.style.fontSize = (10 + Math.random() * 12) + 'px';
+        flake.style.opacit
