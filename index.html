@@ -14,6 +14,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      /* Fundo rico e leve (só gradientes, zero peso na GPU) */
       background:
         radial-gradient(ellipse at 50% 0%, rgba(212, 162, 76, 0.25) 0%, transparent 55%),
         radial-gradient(circle at 20% 80%, rgba(168, 40, 48, 0.28) 0%, transparent 50%),
@@ -26,7 +27,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Neve leve e fluida */
+    /* Neve leve e fluida (sem will-change para não travar tablet) */
     .snow {
       position: fixed;
       top: 0;
@@ -47,37 +48,18 @@
       to { transform: translateY(112vh); }
     }
 
-    /* Controle discreto de música + nome original da faixa */
+    /* Controle discreto de música */
     .music-controls {
       position: fixed;
       top: 14px;
-      left: 14px;
       right: 14px;
       z-index: 20;
       display: none;
       gap: 8px;
       align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      pointer-events: none;
     }
     .music-controls.show { display: flex; }
-    .now-playing {
-      margin-right: auto;
-      background: rgba(26, 8, 10, 0.72);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      color: #f6e3ba;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.74rem;
-      letter-spacing: 0.03em;
-      max-width: 58vw;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
     .music-btn {
-      pointer-events: auto;
       background: rgba(26, 8, 10, 0.78);
       border: 1px solid rgba(212, 175, 55, 0.55);
       color: #f6e3ba;
@@ -99,7 +81,7 @@
       text-align: center;
     }
 
-    /* === TELA 1: ENVELOPE (IDÊNTICO AO QUE FUNCIONOU) === */
+    /* === TELA 1: ENVELOPE BONITO E LEVE === */
     .intro-text {
       font-family: 'Dancing Script', cursive;
       font-size: clamp(2.1rem, 6vw, 2.9rem);
@@ -362,7 +344,6 @@
   <div class="snow" id="snow"></div>
 
   <div class="music-controls" id="musicControls">
-    <span class="now-playing" id="nowPlaying">♪ Música</span>
     <button type="button" class="music-btn" id="playPauseBtn">⏸ Pausar</button>
     <button type="button" class="music-btn" id="nextTrackBtn">⏭ Próxima</button>
   </div>
@@ -422,14 +403,6 @@
         "glue-song.mp3"
       ];
 
-      var nomesDasMusicas = [
-        "Have Yourself a Merry Little Christmas",
-        "Fly Me to the Moon",
-        "Valentine – Laufey",
-        "Gone, Gone, Gone",
-        "Glue Song – beabadoobee"
-      ];
-
       var YOUTUBE_ID = "";
 
       var paginaAtual = 0;
@@ -447,7 +420,6 @@
       var videoSection = document.getElementById('videoSection');
       var videoFrame = document.getElementById('videoFrame');
       var musicControls = document.getElementById('musicControls');
-      var nowPlaying = document.getElementById('nowPlaying');
       var playPauseBtn = document.getElementById('playPauseBtn');
       var nextTrackBtn = document.getElementById('nextTrackBtn');
 
@@ -471,7 +443,6 @@
       function tocarFaixa() {
         if (playlist.length === 0) return;
         audio.src = playlist[faixaAtual];
-        nowPlaying.textContent = '♪ ' + nomesDasMusicas[faixaAtual];
         var promise = audio.play();
         if (promise !== undefined) {
           promise.then(function () {
@@ -541,4 +512,22 @@
 
       cardScreen.addEventListener('click', function () {
         paginaAtual++;
-   
+        if (paginaAtual < paginas.length) {
+          mostrarPagina(paginaAtual);
+        } else {
+          audio.pause();
+          cardScreen.classList.add('hidden');
+          if (YOUTUBE_ID.trim() !== '') {
+            videoFrame.innerHTML =
+              '<iframe src="https://www.youtube.com/embed/' + YOUTUBE_ID + '?autoplay=1&rel=0" ' +
+              'title="Vídeo de Natal" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+          } else {
+            videoFrame.innerHTML = '<p class="placeholder">Seu vídeo vai aparecer aqui quando você colar o link do YouTube 🎬</p>';
+          }
+          videoSection.classList.add('show');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
